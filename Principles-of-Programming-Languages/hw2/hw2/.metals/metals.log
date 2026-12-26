@@ -1,0 +1,542 @@
+2025.10.20 22:11:50 INFO  Started: Metals version 1.6.3 in folders '/home/legion/ppl/hw2/hw2' for client Visual Studio Code 1.105.1.[0m
+2025.10.20 22:11:50 WARN  Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.[0m
+2025.10.20 22:11:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+Oct 20, 2025 10:11:53 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 3
+Oct 20, 2025 10:11:53 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2
+Oct 20, 2025 10:11:53 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1
+2025.10.28 21:36:37 INFO  Started: Metals version 1.6.3 in folders '/home/legion/ppl/hw2/hw2' for client Visual Studio Code 1.105.1.[0m
+2025.10.28 21:36:38 WARN  Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.[0m
+2025.10.28 21:36:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:36:39 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:36:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:36:40 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:36:40 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:36:46 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:45:29 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:49:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:49:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:49:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:49:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+Oct 28, 2025 9:49:10 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Oct 28, 2025 9:49:11 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2025.10.28 21:49:59 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:50:01 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:50:19 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:50:27 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:10 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:10 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:11 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:11 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:11 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:11 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:11 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:11 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:16 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:17 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:17 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:18 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:18 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:21 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:21 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:21 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:21 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:21 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:22 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:42 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:42 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:42 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:42 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:51:42 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:51:42 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:13 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:14 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:17 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:17 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:17 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:17 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:18 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:52:20 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:20 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:20 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:21 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:21 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:22 WARN  Could not find semantic tokens for: file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:52:21 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:23 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:52:23 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:23 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:27 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:27 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:28 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+Oct 28, 2025 9:52:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 306
+2025.10.28 21:52:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:36 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:39 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:39 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:39 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:40 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:39 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:40 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:52:40 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:26 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:31 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala[0m
+2025.10.28 21:55:31 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:31 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:31 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:32 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:55:31 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:32 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:33 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:34 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:39 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:41 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:49 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:49 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:49 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:53 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:53 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:55:53 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 21:55:53 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:09 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:09 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:19 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:19 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:21 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:23 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:23 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:23 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:24 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:24 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:32 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:32 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:32 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:37 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:48 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:48 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:51 INFO  Created report: Optional[file:///home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala][0m
+2025.10.28 21:56:51 INFO  empty definition using pc, found symbol in pc: `<none>`. (full report at: "/home/legion/ppl/hw2/hw2/.metals/.reports/metals-full/2025-10-28/r_empty-definition_21-56-51-869.md")[0m
+2025.10.28 21:56:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:52 INFO  empty definition using pc, found symbol in pc: `<none>`. (full report at: "/home/legion/ppl/hw2/hw2/.metals/.reports/metals-full/2025-10-28/r_empty-definition_21-56-51-869.md")[0m
+2025.10.28 21:56:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:58 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:58 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:56:59 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:57:01 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:57:01 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:57:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:57:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:57:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:57:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:58:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:58:25 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:58:30 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 21:58:49 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:00:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:00:20 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:00:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:00:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:00:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:00:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:00:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:00:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:01:01 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:01:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:03:25 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:03:25 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:03:25 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:03:27 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:04:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:04:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:04:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:04:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:04:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:04:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:04:11 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:04:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:08:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:08:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:08:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:08:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:08:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:08:53 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 22:08:53 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:09:46 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:09:47 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:09:50 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:11:27 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:11:27 INFO  empty definition using pc, found symbol in pc: `<none>`. (full report at: "/home/legion/ppl/hw2/hw2/.metals/.reports/metals-full/2025-10-28/r_empty-definition_21-56-51-869.md")[0m
+2025.10.28 22:11:53 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:23 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:23 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:25 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:27 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:29 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+Oct 28, 2025 10:12:29 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1150
+2025.10.28 22:12:38 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala[0m
+2025.10.28 22:12:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:43 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:44 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:46 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:46 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:46 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:46 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:12:49 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:13:02 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 22:13:02 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:13:02 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:13:02 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:14:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:14:14 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:14:14 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:14:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:14:19 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:14:29 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:25 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:27 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:29 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:30 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:33 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:36 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:36 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:36 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:36 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:41 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:21:44 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:14 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:24 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:24 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:22:57 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:30 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:31 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:31 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:33 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:25:58 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:01 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:01 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:03 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:10 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:11 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:11 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:13 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:13 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:13 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:30 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:30 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:26:30 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:27:45 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:27:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:27:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:27:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:28:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:28:58 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:28:59 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:00 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:03 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:03 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:03 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:03 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:03 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:03 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:03 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:04 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+Oct 28, 2025 10:29:05 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1434
+2025.10.28 22:29:05 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:09 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:08 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:09 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:11 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:11 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:13 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:13 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 22:29:13 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:18 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:20 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:20 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:36 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:36 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:49 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:57 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:58 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+Oct 28, 2025 10:29:59 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1512
+2025.10.28 22:29:59 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:29:59 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:30:44 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:30:44 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:30:44 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:31:13 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:31:13 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:31:15 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:31:15 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:31:15 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:31:15 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 22:31:15 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:31:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:32:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:32:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:32:59 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:33:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:33:48 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:33:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:34:01 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:34:20 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:34:21 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:34:38 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:34:40 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:02 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:24 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:31 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:34 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:34 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:35 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:45 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:53 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:53 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:35:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:36:10 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:36:22 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:36:24 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:43 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:46 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:47 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:47 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:47 INFO  empty definition using pc, found symbol in pc: `<none>`. (full report at: "/home/legion/ppl/hw2/hw2/.metals/.reports/metals-full/2025-10-28/r_empty-definition_21-56-51-869.md")[0m
+2025.10.28 22:38:47 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:47 INFO  empty definition using pc, found symbol in pc: `<none>`. (full report at: "/home/legion/ppl/hw2/hw2/.metals/.reports/metals-full/2025-10-28/r_empty-definition_21-56-51-869.md")[0m
+2025.10.28 22:38:47 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:47 INFO  empty definition using pc, found symbol in pc: `<none>`. (full report at: "/home/legion/ppl/hw2/hw2/.metals/.reports/metals-full/2025-10-28/r_empty-definition_21-56-51-869.md")[0m
+2025.10.28 22:38:47 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:47 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:48 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:48 INFO  empty definition using pc, found symbol in pc: `<none>`. (full report at: "/home/legion/ppl/hw2/hw2/.metals/.reports/metals-full/2025-10-28/r_empty-definition_21-56-51-869.md")[0m
+2025.10.28 22:38:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:52 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:53 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:54 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:56 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:56 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:56 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:59 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:38:59 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 22:38:59 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:09 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:09 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:09 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:10 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:10 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:10 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:11 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:12 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 22:39:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:39:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:46:31 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:47:51 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:47:53 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:47:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:48:15 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:48:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:48:24 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:48:24 WARN  no build target for: /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala[0m
+2025.10.28 22:48:24 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:48:24 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:48:30 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:48:31 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:48:32 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:49:40 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.10.28 22:50:14 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:07:44 INFO  Started: Metals version 1.6.3 in folders '/home/legion/ppl/hw2/hw2' for client Visual Studio Code 1.105.1.[0m
+2025.11.11 21:07:44 WARN  Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.[0m
+2025.11.11 21:07:44 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+Nov 11, 2025 9:07:45 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2
+2025.11.11 21:07:45 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:07:45 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:07:45 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+Nov 11, 2025 9:07:45 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 5
+Nov 11, 2025 9:07:45 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 6
+2025.11.11 21:07:45 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:08:02 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:08:08 INFO  Shutting down server[0m
+2025.11.11 21:08:08 INFO  shutting down Metals[0m
+2025.11.11 21:08:08 INFO  Exiting server[0m
+2025.11.11 21:11:04 INFO  Started: Metals version 1.6.3 in folders '/home/legion/ppl/hw2/hw2' for client Visual Studio Code 1.105.1.[0m
+2025.11.11 21:11:05 WARN  Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.[0m
+2025.11.11 21:11:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:11:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:11:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Parsers.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:11:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:11:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:11:07 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:11:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:11:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:11:14 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:12:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/main/scala/Hw2.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:12:16 INFO  no build target found for /home/legion/ppl/hw2/hw2/build.sbt. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:12:17 INFO  no build target found for /home/legion/ppl/hw2/hw2/build.sbt. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:14:06 INFO  no build target found for /home/legion/ppl/hw2/hw2/build.sbt. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:15:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:15:12 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:16:55 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:17:37 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:18:32 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:18:32 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:18:33 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:18:33 INFO  no build target found for /home/legion/ppl/hw2/hw2/src/test/scala/Hw2Test.scala. Using presentation compiler with project's scala-library version: 3.3.6[0m
+2025.11.11 21:18:37 INFO  Shutting down server[0m
+2025.11.11 21:18:37 INFO  shutting down Metals[0m
+2025.11.11 21:18:37 INFO  Exiting server[0m

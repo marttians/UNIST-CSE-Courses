@@ -1,0 +1,253 @@
+         +--------------------------+
+                     |    CS 140    |
+         | PROJECT 2: USER PROGRAMS |
+         |     DESIGN DOCUMENT      |
+         +--------------------------+
+
+---- GROUP ----
+
+>> Fill in the names and email addresses of your group members.
+
+Mai Phuong Ho <phuonggii@unist.ac.kr>
+Nguyen Tri Tam <tritam@unist.ac.kr>
+
+---- PRELIMINARIES ----
+
+>> If you have any preliminary comments on your submission, notes for the
+>> TAs, or extra credit, please give them here.
+
+>> Please cite any offline or online sources you consulted while
+>> preparing your submission, other than the Pintos documentation, course
+>> text, lecture notes, and course staff.
+
+         ARGUMENT PASSING
+         ================
+
+---- DATA STRUCTURES ----
+
+>> A1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+
+struct load_semaphore
+  Contains a semaphore, load success flag, and command-line copy pointer.
+  Used to synchronize parent and child during program loading.
+
+struct semaphore sema in struct load_semaphore
+  Blocks the parent until the child finishes loading the executable.
+
+bool is_success in struct load_semaphore
+  Stores whether load() succeeded so process_execute() can return TID_ERROR on failure.
+
+char *file_ptr in struct load_semaphore
+  Stores the copied command line passed from process_execute() to start_process().
+
+static struct semaphore process_wait_sema
+  Used to make process_wait() block until the child process exits.
+
+---- ALGORITHMS ----
+
+>> A2: Briefly describe how you implemented argument parsing.  How do
+>> you arrange for the elements of argv[] to be in the right order?
+>> How do you avoid overflowing the stack page?
+
+I copy the command line and split it using strtok_r(). 
+I store the tokens in a temporary array, then push the actual strings onto the stack from the last argument to the first argument. 
+I save each pushed string address and later push these addresses from last to first after a null sentinel, so argv[0] through argv[argc - 1] appear in the correct order.
+
+I then align the stack, push argv, argc, and a fake return address. 
+To prevent stack overflow, I use a bounded command-line copy and keep all pushed data within the single user stack page below PHYS_BASE.
+
+---- RATIONALE ----
+
+>> A3: Why does Pintos implement strtok_r() but not strtok()?
+
+strtok() keeps its parsing state in a global/static variable, so it is not safe if multiple threads tokenize strings at the same time.
+Pintos kernel code can run with multiple threads, so using strtok() could corrupt another thread's parsing state. 
+strtok_r() stores the parsing state in a caller-provided save pointer, making it reentrant and safer for kernel code.
+
+>> A4: In Pintos, the kernel separates commands into a executable name
+>> and arguments.  In Unix-like systems, the shell does this
+>> separation.  Identify at least two advantages of the Unix approach.
+
+First, the kernel becomes simpler because it only needs to execute the program name and does not need to understand shell syntax such as quotes, escaping, pipes, or redirection.
+Second, argument parsing policy stays in user space. Different shells can support different syntax without changing the kernel.
+Third, it improves modularity. The shell handles command interpretation, while the kernel only provides process execution through system calls.
+Fourth, bugs in command parsing are less dangerous because they happen in a user process instead of inside the kernel.
+
+           SYSTEM CALLS
+           ============
+
+---- DATA STRUCTURES ----
+
+>> B1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+struct file_openclose {
+  struct file *file;
+  tid_t own_by;
+};
+struct file_openclose file_table[128];
+The 2 above structs define a File Table where integer indices serve as File Descriptors(fd), mapping open files to their owners for access control and cleanup.
+
+struct thread{
+	struct file *file_table[128];
+};
+The array stores open file pointers, after calling close(), set the indice to NULL.
+
+struct load_semaphore {
+  struct semaphore sema;
+  bool is_success;
+  char *file_ptr;
+  struct child_status *child;
+};
+Used by exec to synchronize parent and child while the child loads.
+
+struct child_status {
+  tid_t tid;
+  int exit_status;
+  bool exited;
+  bool waited;
+  bool parent_alive;
+  struct semaphore wait_sema;
+  struct list_elem elem;
+};
+Tracks child lifetime, exit status, wait state, and parent-child synchronization.
+
+struct list children in struct thread
+Stores child_status records for this process's direct children.
+
+struct child_status *child_status in struct thread
+Points to this process's record in its parent's children list.
+
+int exit_status in struct thread
+Stores the status reported to the parent when this process exits.
+
+struct file *exec_file in struct thread
+Stores the running executable file so it can be closed on process exit.
+
+>> B2: Describe how file descriptors are associated with open files.
+>> Are file descriptors unique within the entire OS or just within a
+>> single process?
+In my implementation, fd is the index of the file_table array. When a process calls open(), the kernel finds an empty slot (NULL) in that array and stores the pointer to the opened file (struct file *) in that slot.
+For other operations, the user provides the fd, and the kernel uses it to jump to the correct file pointer cur->file_table[fd].
+
+File descriptors are unique within a single process. The file_table is a member of struct thread, every process has its own independent array.
+---- ALGORITHMS ---
+
+>> B3: Describe your code for reading and writing user data from the
+>> kernel.
+First, I did memory validation by calling check_adress() on every bytes ( to ensure the buffer is in user space)
+If read() receives stdin fd = 0 then input_get_c() is used. If write() receives fd = 1, putbuf() writes to the console. Stdin is rejected in write() and stdout is rejected for read().
+Next, I verified fd is within the array bound (0 to 127). Checked the global file_table to ensure a valid file is open at a specific index.
+For synchronization, I acquired a global file_lock and called file_read() and file_write() functions. The lock is released before returning the number of bytes.
+
+>> B4: Suppose a system call causes a full page (4,096 bytes) of data
+>> to be copied from user space into the kernel.  What is the least
+>> and the greatest possible number of inspections of the page table
+>> (e.g. calls to pagedir_get_page()) that might result?  What about
+>> for a system call that only copies 2 bytes of data?  Is there room
+>> for improvement in these numbers, and how much?
+Based on my implementation, I used a for loop to check every single byte with check_address().
+Least possible inspections = 1: If the first byte is invalid, check_address calls exit(-1).
+Greatest number of inspections = 4096. If the entire buffer is valid, the for loop will run in 4096 times.
+
+For a system cal that only copies 2 bytes of data, similarly least possible inspection = 1 and greatest possible inspections = 2.
+
+There is a room for improvements. One implementation could be checking only the starting address and the ending address. If the first byte is valid then the rest of the page can be valid since the page table maps memory in chunk (pages). Therefore we can reduce maximum number of inspections from 4096 to 2.
+ 
+>> B5: Briefly describe your implementation of the "wait" system call
+>> and how it interacts with process termination.
+
+process_wait(child_tid) first searches the current thread's children list for a child_status record whose tid matches child_tid. If the tid is not a direct child, or if wait() was already called for that child, it returns -1.
+
+If the child exists, wait() marks child->waited = true. If the child has not exited yet, the parent blocks on child->wait_sema. When the child exits, process_exit() saves the child's exit_status in the child_status record, sets exited = true, and wakes the waiting parent with sema_up().
+
+After the child has exited, process_wait() reads the saved exit status, removes the child_status record from the parent's children list, frees it, and returns the status.
+
+>> B6: Any access to user program memory at a user-specified address
+>> can fail due to a bad pointer value.  Such accesses must cause the
+>> process to be terminated.  System calls are fraught with such
+>> accesses, e.g. a "write" system call requires reading the system
+>> call number from the user stack, then each of the call's three
+>> arguments, then an arbitrary amount of user memory, and any of
+>> these can fail at any point.  This poses a design and
+>> error-handling problem: how do you best avoid obscuring the primary
+>> function of code in a morass of error-handling?  Furthermore, when
+>> an error is detected, how do you ensure that all temporarily
+>> allocated resources (locks, buffers, etc.) are freed?  In a few
+>> paragraphs, describe the strategy or strategies you adopted for
+>> managing these issues.  Give an example.
+To tackle the error-handling problem, I implemented a helper function check_address(). If a pointer is invalid, check_address() does not return an error code for the system call to handle; instead, it instantly terminates the process by calling exit(-1).
+The implementation also guarantees there is no dangling kernel lock by doing all memory validation before acquiring any locks.
+For example, in write() system call, I use for loop to pass every byte of the user's buffer into check_address(). No locks are acquire yet. After the for loop successfully finishes, lock_acquire() is called and actual file writing is executed.
+
+ ---- SYNCHRONIZATION ----
+
+>> B7: The "exec" system call returns -1 if loading the new executable
+>> fails, so it cannot return before the new executable has completed
+>> loading.  How does your code ensure this?  How is the load
+>> success/failure status passed back to the thread that calls "exec"?
+
+process_execute() creates a struct load_semaphore before creating the child thread. The semaphore is initialized to 0 and passed to start_process(). After thread_create(), the parent calls sema_down(&wait->sema), so it blocks until the child finishes trying to load the executable.
+
+In start_process(), the child calls load() and stores the result in wait->is_success. Then it calls sema_up(&wait->sema) to wake the parent. When the parent resumes, it checks wait->is_success. If loading failed, process_execute() returns TID_ERROR, so exec returns -1.
+
+>> B8: Consider parent process P with child process C.  How do you
+>> ensure proper synchronization and avoid race conditions when P
+>> calls wait(C) before C exits?  After C exits?  How do you ensure
+>> that all resources are freed in each case?  How about when P
+>> terminates without waiting, before C exits?  After C exits?  Are
+>> there any special cases?
+
+P and C share a child_status record. P keeps the record in its children list, and C keeps a pointer to the same record through thread_current()->child_status. This record remains valid even if the child thread exits before the parent calls wait().
+
+If P calls wait(C) before C exits, P blocks on child->wait_sema. When C exits, process_exit() writes C's exit status into the record, marks exited = true, and signals the semaphore. P then wakes, removes the record from its children list, frees it, and returns the status.
+
+If P calls wait(C) after C already exited, exited is already true, so P does not block. It directly reads the saved exit status, removes and frees the record, and returns.
+
+If P exits before waiting and C is still running, P sets child->parent_alive = false instead of freeing the record. Later, C frees the record in process_exit(). If P exits after C already exited but before waiting, P frees the already-exited child_status while cleaning up its children list.
+
+Special cases are invalid child tids and double wait() calls. In both cases, process_wait() returns -1.
+
+---- RATIONALE ----
+
+>> B9: Why did you choose to implement access to user memory from the
+>> kernel in the way that you did?
+As mentioned above, I use check_address() to check every byte before doing any real syscall work. This method is explicit, easy to debug.
+Also, I modified the hardware page fault handler in exception.c in the case when a user program dereferences a bad pointer or jump to unmapped memory (e.g: bad-* tests). By relying on CPU's MMU, we can safely terminate the process without panicking the OS.
+
+>> B10: What advantages or disadvantages can you see to your design
+>> for file descriptors?
+Our implementation uses a global file descriptor array (struct file_openclose file_table[128])where wach slot tracks the open file and the thread's tid that opens it.
+By using a single global array, we can avoid increasing the size of struct thread. There is no dynamically allocated memory and cleanup when a single thread is created. Also, there is a limit of 128 open files, it can prevent malicious user processes from exhausting the kernel's memory.
+However, there are some disadvantages in our implementation. Since there is a limit (128 files),  a few I/O-heavy processes could easily fill the entire table, leading to starvation. Moreover, we have to manually check file_table[fd].own_by == cur->tid. Without this check, it creates security vulnerability as processes can read each other's files.
+
+>> B11: The default tid_t to pid_t mapping is the identity mapping.
+>> If you changed it, what advantages are there to your approach?
+
+I did not change the default mapping. The pid used by exec and wait is the same value as the child's tid_t. This keeps the implementation simple because process_execute() can return the tid from thread_create(), and process_wait() can find the child by comparing that same tid in the parent's children list.
+
+         SURVEY QUESTIONS
+         ================
+
+Answering these questions is optional, but it will help us improve the
+course in future quarters.  Feel free to tell us anything you
+want--these questions are just to spur your thoughts.  You may also
+choose to respond anonymously in the course evaluations at the end of
+the quarter.
+
+>> In your opinion, was this assignment, or any one of the three problems
+>> in it, too easy or too hard?  Did it take too long or too little time?
+
+>> Did you find that working on a particular part of the assignment gave
+>> you greater insight into some aspect of OS design?
+
+>> Is there some particular fact or hint we should give students in
+>> future quarters to help them solve the problems?  Conversely, did you
+>> find any of our guidance to be misleading?
+
+>> Do you have any suggestions for the TAs to more effectively assist
+>> students, either for future quarters or the remaining projects?
+
+>> Any other comments?

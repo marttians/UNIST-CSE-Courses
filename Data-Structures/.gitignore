@@ -1,0 +1,7 @@
+*.o
+*.exe
+*.out
+a.out
+*.class
+.DS_Store
+.vscode/

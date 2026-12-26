@@ -1,0 +1,181 @@
+         +--------------------------+
+                     |    CS 140    |
+         | PROJECT 2: USER PROGRAMS |
+         |     DESIGN DOCUMENT      |
+         +--------------------------+
+
+---- GROUP ----
+
+>> Fill in the names and email addresses of your group members.
+
+Mai Phuong Ho <phuonggii@unist.ac.kr>
+Nguyen Tri Tam <tritam@unist.ac.kr>
+
+---- PRELIMINARIES ----
+
+>> If you have any preliminary comments on your submission, notes for the
+>> TAs, or extra credit, please give them here.
+
+>> Please cite any offline or online sources you consulted while
+>> preparing your submission, other than the Pintos documentation, course
+>> text, lecture notes, and course staff.
+
+         ARGUMENT PASSING
+         ================
+
+---- DATA STRUCTURES ----
+
+>> A1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+
+struct load_semaphore
+  Contains a semaphore, load success flag, and command-line copy pointer.
+  Used to synchronize parent and child during program loading.
+
+struct semaphore sema in struct load_semaphore
+  Blocks the parent until the child finishes loading the executable.
+
+bool is_success in struct load_semaphore
+  Stores whether load() succeeded so process_execute() can return TID_ERROR on failure.
+
+char *file_ptr in struct load_semaphore
+  Stores the copied command line passed from process_execute() to start_process().
+
+static struct semaphore process_wait_sema
+  Used to make process_wait() block until the child process exits.
+
+---- ALGORITHMS ----
+
+>> A2: Briefly describe how you implemented argument parsing.  How do
+>> you arrange for the elements of argv[] to be in the right order?
+>> How do you avoid overflowing the stack page?
+
+I copy the command line and split it using strtok_r(). 
+I store the tokens in a temporary array, then push the actual strings onto the stack from the last argument to the first argument. 
+I save each pushed string address and later push these addresses from last to first after a null sentinel, so argv[0] through argv[argc - 1] appear in the correct order.
+
+I then align the stack, push argv, argc, and a fake return address. 
+To prevent stack overflow, I use a bounded command-line copy and keep all pushed data within the single user stack page below PHYS_BASE.
+
+---- RATIONALE ----
+
+>> A3: Why does Pintos implement strtok_r() but not strtok()?
+
+strtok() keeps its parsing state in a global/static variable, so it is not safe if multiple threads tokenize strings at the same time.
+Pintos kernel code can run with multiple threads, so using strtok() could corrupt another thread's parsing state. 
+strtok_r() stores the parsing state in a caller-provided save pointer, making it reentrant and safer for kernel code.
+
+>> A4: In Pintos, the kernel separates commands into a executable name
+>> and arguments.  In Unix-like systems, the shell does this
+>> separation.  Identify at least two advantages of the Unix approach.
+
+First, the kernel becomes simpler because it only needs to execute the program name and does not need to understand shell syntax such as quotes, escaping, pipes, or redirection.
+Second, argument parsing policy stays in user space. Different shells can support different syntax without changing the kernel.
+Third, it improves modularity. The shell handles command interpretation, while the kernel only provides process execution through system calls.
+Fourth, bugs in command parsing are less dangerous because they happen in a user process instead of inside the kernel.
+
+           SYSTEM CALLS
+           ============
+
+---- DATA STRUCTURES ----
+
+>> B1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+struct file_openclose {
+  struct file *file;
+  tid_t own_by;
+};
+struct file_openclose file_table[128];
+The 2 above structs define a File Table where integer indices serve as File Descriptors(fd), mapping open files to their owners for access control and cleanup.
+
+struct thread{
+	struct file *file_table[128];
+};
+The array stores open file pointers, after calling close(), set the indice to NULL.
+
+>> B2: Describe how file descriptors are associated with open files.
+>> Are file descriptors unique within the entire OS or just within a
+>> single process?
+In my implementation, fd is the index of the file_table array. When a process calls open(), the kernel finds an empty slot (NULL) in that array and stores the pointer to the opened file (struct file *) in that slot.
+For other operations, the user provides the fd, and the kernel uses it to jump to the correct file pointer cur->file_table[fd].
+
+File descriptors are unique within a single process. The file_table is a member of struct thread, every process has its own independent array.
+---- ALGORITHMS ---
+
+>> B3: Describe your code for reading and writing user data from the
+>> kernel.
+
+>> B4: Suppose a system call causes a full page (4,096 bytes) of data
+>> to be copied from user space into the kernel.  What is the least
+>> and the greatest possible number of inspections of the page table
+>> (e.g. calls to pagedir_get_page()) that might result?  What about
+>> for a system call that only copies 2 bytes of data?  Is there room
+>> for improvement in these numbers, and how much?
+
+>> B5: Briefly describe your implementation of the "wait" system call
+>> and how it interacts with process termination.
+
+>> B6: Any access to user program memory at a user-specified address
+>> can fail due to a bad pointer value.  Such accesses must cause the
+>> process to be terminated.  System calls are fraught with such
+>> accesses, e.g. a "write" system call requires reading the system
+>> call number from the user stack, then each of the call's three
+>> arguments, then an arbitrary amount of user memory, and any of
+>> these can fail at any point.  This poses a design and
+>> error-handling problem: how do you best avoid obscuring the primary
+>> function of code in a morass of error-handling?  Furthermore, when
+>> an error is detected, how do you ensure that all temporarily
+>> allocated resources (locks, buffers, etc.) are freed?  In a few
+>> paragraphs, describe the strategy or strategies you adopted for
+>> managing these issues.  Give an example.
+
+---- SYNCHRONIZATION ----
+
+>> B7: The "exec" system call returns -1 if loading the new executable
+>> fails, so it cannot return before the new executable has completed
+>> loading.  How does your code ensure this?  How is the load
+>> success/failure status passed back to the thread that calls "exec"?
+
+>> B8: Consider parent process P with child process C.  How do you
+>> ensure proper synchronization and avoid race conditions when P
+>> calls wait(C) before C exits?  After C exits?  How do you ensure
+>> that all resources are freed in each case?  How about when P
+>> terminates without waiting, before C exits?  After C exits?  Are
+>> there any special cases?
+
+---- RATIONALE ----
+
+>> B9: Why did you choose to implement access to user memory from the
+>> kernel in the way that you did?
+
+>> B10: What advantages or disadvantages can you see to your design
+>> for file descriptors?
+
+>> B11: The default tid_t to pid_t mapping is the identity mapping.
+>> If you changed it, what advantages are there to your approach?
+
+         SURVEY QUESTIONS
+         ================
+
+Answering these questions is optional, but it will help us improve the
+course in future quarters.  Feel free to tell us anything you
+want--these questions are just to spur your thoughts.  You may also
+choose to respond anonymously in the course evaluations at the end of
+the quarter.
+
+>> In your opinion, was this assignment, or any one of the three problems
+>> in it, too easy or too hard?  Did it take too long or too little time?
+
+>> Did you find that working on a particular part of the assignment gave
+>> you greater insight into some aspect of OS design?
+
+>> Is there some particular fact or hint we should give students in
+>> future quarters to help them solve the problems?  Conversely, did you
+>> find any of our guidance to be misleading?
+
+>> Do you have any suggestions for the TAs to more effectively assist
+>> students, either for future quarters or the remaining projects?
+
+>> Any other comments?

@@ -1,0 +1,12 @@
+year,method,observed_profiles,eligible_profiles,observed_records,eligible_records
+2024,Citizen reports,366,366,36169,36169
+2024,Fixed CCTV,357,357,61658,61658
+2024,Manual,57,0,69,0
+2024,Vehicle CCTV,241,239,35533,35529
+2025,Citizen reports,363,271,17850,16864
+2025,Fixed CCTV,356,328,41407,40994
+2025,Manual,24,0,24,0
+2025,Vehicle CCTV,244,240,24261,24227
+2026,Citizen reports,163,159,8403,8339
+2026,Fixed CCTV,160,160,14775,14775
+2026,Vehicle CCTV,108,108,11226,11226

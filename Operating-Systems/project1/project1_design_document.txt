@@ -1,0 +1,235 @@
+            +--------------------+
+                     |    CS 140    |
+            | PROJECT 1: THREADS |
+            |   DESIGN DOCUMENT  |
+            +--------------------+
+
+---- GROUP ----
+
+>> Fill in the names and email addresses of your group members.
+
+Nguyen Tri Tam <tritam@unist.ac.kr>
+Ho Mai Phuong <phuonggii@unist.ac.kr>
+
+---- PRELIMINARIES ----
+
+>> If you have any preliminary comments on your submission, notes for the
+>> TAs, or extra credit, please give them here.
+
+>> Please cite any offline or online sources you consulted while
+>> preparing your submission, other than the Pintos documentation, course
+>> text, lecture notes, and course staff.
+
+                 ALARM CLOCK
+                 ===========
+
+---- DATA STRUCTURES ----
+
+>> A1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+
+1. static struct list lst_threads_sleep;
+   A list that stores all threads currently sleeping, ordered by 
+   their wakeup time for efficient waking.
+
+2. int64_t wakeup_time (in struct thread)
+   Stores the wake-up time (in ticks) for each thread when it sleeps,
+   used to determine when to unblock the thread.
+
+3. void wake_up()
+   Checks sleeping threads' wakeup times against current ticks.
+   Unblocks threads whose wakeup time has arrived.
+
+---- ALGORITHMS ----
+
+>> A2: Briefly describe what happens in a call to timer_sleep(),
+>> including the effects of the timer interrupt handler.
+
+When timer_sleep(ticks) is called:
+1. The current thread's wakeup_time is set to (current_ticks + ticks)
+2. The thread is inserted into lst_threads_sleep in ordered fashion based on wakeup_time
+3. Interrupts are disabled during this process to prevent race conditions
+4. The current thread is blocked and cannot run until woken up
+
+When the timer interrupt handler fires (every timer tick):
+1. The global ticks counter is incremented
+2. thread_tick() is called to update thread scheduling
+3. wake_up() is called to check sleeping threads:
+   - Iterates through lst_threads_sleep
+   - For any thread where wakeup_time <= current_ticks, it is removed from the list
+   - thread_unblock() is called to make the thread ready to run again
+4. On the next scheduler run, the woken thread will be eligible to execute
+
+>> A3: What steps are taken to minimize the amount of time spent in
+>> the timer interrupt handler?
+
+1. Use a separate list (lst_threads_sleep) to track only sleeping threads,
+   rather than checking all threads in the ready list or all threads.
+
+2. Wake-up logic is isolated in wake_up() function, called only once per
+   timer tick to avoid redundant operations.
+
+3. Threads in lst_threads_sleep are checked sequentially, but only sleeping
+   threads are examined - others are untouched.
+
+4. The wake-up check is simple: compare wakeup_time with current_ticks.
+   Thread unblock is a fast operation (just changing thread state).
+
+5. Disable interrupts during critical sections to prevent concurrent 
+   modifications during the brief sleep/wake operations.
+
+Potential further optimization: If lst_threads_sleep is kept sorted by 
+wakeup_time (instead of priority), we could break early from the loop 
+once we find a thread whose wakeup_time > current_ticks.
+
+---- SYNCHRONIZATION ----
+
+>> A4: How are race conditions avoided when multiple threads call
+>> timer_sleep() simultaneously?
+
+>> A5: How are race conditions avoided when a timer interrupt occurs
+>> during a call to timer_sleep()?
+
+---- RATIONALE ----
+
+>> A6: Why did you choose this design?  In what ways is it superior to
+>> another design you considered?
+
+We use a separate sleeping list with wakeup_time tracking because:
+
+1. Efficiency: Only check sleeping threads each tick, not all threads.
+   Minimal time in interrupt handler.
+
+2. No busy-waiting: Threads are blocked, saving CPU cycles.
+
+3. Simplicity: Simple comparison (wakeup_time <= current_ticks) without 
+   complex data structures like heaps or priority queues.
+
+4. Fair ordering: Using list_insert_ordered() keeps threads sorted by 
+   priority, compatible with priority scheduling.
+
+This avoids inefficient alternatives like checking all threads or 
+busy-waiting loops.
+
+             PRIORITY SCHEDULING
+             ===================
+
+---- DATA STRUCTURES ----
+
+>> B1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+bool thread_less_func(const struct list_elem *,
+                             const struct list_elem *,
+                             void *aux);
+It compares 2 threads' priority.
+It will be used as a parameter in list_max() and list_insert_ordered().
+
+>> B2: Explain the data structure used to track priority donation.
+>> Use ASCII art to diagram a nested donation.  (Alternately, submit a
+>> .png file.)
+
+---- ALGORITHMS ----
+
+>> B3: How do you ensure that the highest priority thread waiting for
+>> a lock, semaphore, or condition variable wakes up first?
+
+>> B4: Describe the sequence of events when a call to lock_acquire()
+>> causes a priority donation.  How is nested donation handled?
+
+>> B5: Describe the sequence of events when lock_release() is called
+>> on a lock that a higher-priority thread is waiting for.
+
+---- SYNCHRONIZATION ----
+
+>> B6: Describe a potential race in thread_set_priority() and explain
+>> how your implementation avoids it.  Can you use a lock to avoid
+>> this race?
+
+---- RATIONALE ----
+
+>> B7: Why did you choose this design?  In what ways is it superior to
+>> another design you considered?
+This design came to my head at first. For thread_set_priority(), I used list_max() to search for the thread with highest priority in the ready list.
+The CPU is yielded when a thread doesn't have the highest priority. The same logic is done extra in thread_create() as well.
+For thread_yield(), I changed list_push_back() from the original code to list_insert_ordered() to guarantee threads priority are always sorted in order (especially for FIFO case).
+I didn't think of another design, however I think my current design is easy to implement and doesn't need to declare a lot of new methods.
+              ADVANCED SCHEDULER
+              ==================
+
+---- DATA STRUCTURES ----
+
+>> C1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+
+---- ALGORITHMS ----
+
+>> C2: Suppose threads A, B, and C have nice values 0, 1, and 2.  Each
+>> has a recent_cpu value of 0.  Fill in the table below showing the
+>> scheduling decision and the priority and recent_cpu values for each
+>> thread after each given number of timer ticks:
+
+timer  recent_cpu    priority   thread
+ticks   A   B   C   A   B   C   to run
+-----  --  --  --  --  --  --   ------
+ 0
+ 4
+ 8
+12
+16
+20
+24
+28
+32
+36
+
+>> C3: Did any ambiguities in the scheduler specification make values
+>> in the table uncertain?  If so, what rule did you use to resolve
+>> them?  Does this match the behavior of your scheduler?
+
+>> C4: How is the way you divided the cost of scheduling between code
+>> inside and outside interrupt context likely to affect performance?
+
+---- RATIONALE ----
+
+>> C5: Briefly critique your design, pointing out advantages and
+>> disadvantages in your design choices.  If you were to have extra
+>> time to work on this part of the project, how might you choose to
+>> refine or improve your design?
+
+>> C6: The assignment explains arithmetic for fixed-point math in
+>> detail, but it leaves it open to you to implement it.  Why did you
+>> decide to implement it the way you did?  If you created an
+>> abstraction layer for fixed-point math, that is, an abstract data
+>> type and/or a set of functions or macros to manipulate fixed-point
+>> numbers, why did you do so?  If not, why not?
+
+               SURVEY QUESTIONS
+               ================
+
+Answering these questions is optional, but it will help us improve the
+course in future quarters.  Feel free to tell us anything you
+want--these questions are just to spur your thoughts.  You may also
+choose to respond anonymously in the course evaluations at the end of
+the quarter.
+
+>> In your opinion, was this assignment, or any one of the three problems
+>> in it, too easy or too hard?  Did it take too long or too little time?
+
+Too easy.
+
+>> Did you find that working on a particular part of the assignment gave
+>> you greater insight into some aspect of OS design?
+
+>> Is there some particular fact or hint we should give students in
+>> future quarters to help them solve the problems?  Conversely, did you
+>> find any of our guidance to be misleading?
+
+>> Do you have any suggestions for the TAs to more effectively assist
+>> students, either for future quarters or the remaining projects?
+
+>> Any other comments?
+Harder projects and exams 
+

@@ -1,0 +1,5 @@
+scenario,development_profiles,holdout_profiles,development_shared,development_ari,holdout_shared,holdout_ari
+Drop exact duplicate rows,1798,426,1798,1.0,426,1.0
+Minimum 10 records,1878,431,1801,1.0,427,1.0
+Minimum 40 records,1632,384,1632,1.0,384,1.0
+Match Jan 1–Jun 11,851,424,851,1.0,424,1.0

@@ -1,0 +1,233 @@
+# Two-week project plan
+
+**Period:** 19 November 2026–2 December 2026 (Asia/Seoul)  
+**Goal:** Produce a reproducible baseline-to-guarantee-aware pipeline and initial experimental results for the project proposal.
+
+## Ownership
+
+Adapt the labels to the actual team members. The split is designed for a three-person team; for a smaller team, keep the ownership areas but combine roles.
+
+| Role | Primary responsibility | Review responsibility |
+| --- | --- | --- |
+| A — Data & reproducibility | ISIC ingestion, patient-level splits, augmentation, experiment configs | Validate no patient leakage and data documentation |
+| B — Models & training | ResNet/ViT baselines, imbalance handling, primal-dual loss | Reproduce a baseline from saved config |
+| C — Calibration & evaluation | NP umbrella calibration, metrics, repeated splits, plots | Validate calibration/test separation and reported intervals |
+
+## Week 1 — Working baselines and correct calibration
+
+| Date | A — Data & reproducibility | B — Models & training | C — Calibration & evaluation | Shared deliverable |
+| --- | --- | --- | --- | --- |
+| Thu 19 Nov | Create data contract and directory structure; document ISIC download/source | Create package skeleton and CPU smoke-test model | Implement FNR, FPR, sensitivity, specificity, AUROC unit tests | Repository conventions, seed policy, and task board agreed |
+| Fri 20 Nov | Implement patient-level 60/20/20 split; save patient IDs and class counts | Implement ResNet-50 BCE training loop with weighted sampler | Implement NP rank calculation and threshold API | Leakage test and calibration-unit tests pass |
+| Sat 21 Nov | Add image transforms and data-loader tests | Train/debug MedMNIST smoke test; log metrics | Verify minimum-positive rule and edge cases for NP calibration | End-to-end toy-data run |
+| Sun 22 Nov | Prepare ISIC manifest and metadata audit | Run ResNet-50 BCE and weighted-BCE pilot | Add conventional versus NP-calibrated threshold comparison | First pilot metrics table |
+| Mon 23 Nov | Freeze split v1 and write data README | Add focal-loss baseline and checkpointing | Add specificity-at-guaranteed-threshold and biopsy/1k metrics | Reproducible baseline command/config |
+| Tue 24 Nov | Audit duplicates, corrupt files, and patient overlap | Start ViT-S/16 fine-tuning pilot | Implement repeated calibration/test evaluation driver | Baseline results review |
+| Wed 25 Nov | Support data fixes; tag dataset manifest v1 | Finish baseline runs or document compute limitations | Produce score-distribution and ROC plots | **Week-1 checkpoint:** baseline comparison and calibration validation |
+
+## Week 2 — Guarantee-aware training and analysis
+
+| Date | A — Data & reproducibility | B — Models & training | C — Calibration & evaluation | Shared deliverable |
+| --- | --- | --- | --- | --- |
+| Thu 26 Nov | Add configuration for calibration-size sweep | Implement differentiable FNR/FPR surrogates and dual update | Compute `alpha_eff` from calibration-positive count | Primal-dual toy test passes |
+| Fri 27 Nov | Check class balance per split and sampler behavior | Implement nominal-level and `alpha_eff` constrained models | Validate threshold is selected only after training | First constrained-training pilot |
+| Sat 28 Nov | Add deterministic-run and artifact manifests | Implement positive-score memory bank and soft quantile-gap loss | Add guarantee violation-rate aggregation with confidence intervals | Quantile-gap ablation ready |
+| Sun 29 Nov | Launch/monitor configured runs; record resource use | Run no-regularizer, quantile-gap, and CVaR alternatives | Run repeated-split evaluation (start with a small debug count) | Preliminary ablation table |
+| Mon 30 Nov | Verify all result artifacts map to configs and commits | Complete ResNet experiments; run ViT where compute permits | Scale repeated evaluation toward 500 splits; create plots | Results table and figures v1 |
+| Tue 1 Dec | Curate final manifests and reproducibility instructions | Prepare Grad-CAM examples for false negatives | Analyse guarantee cost, failure cases, and limitations | Draft results narrative |
+| Wed 2 Dec | Final data/leakage review | Code cleanup and rerun selected best configuration | Final metric verification and figure export | **Two-week milestone:** reproducible code, initial results, and report-ready figures |
+
+## Acceptance criteria
+
+- Patient IDs never overlap among training, calibration, and test sets.
+- The trained model is fixed before NP threshold calibration begins.
+- Each run logs seed, split IDs, `alpha`, `delta`, number of calibration positives, `alpha_eff`, selected threshold, and package/config versions.
+- Baselines and the proposed method use the same evaluation protocol.
+- Report both utility (specificity/FPR, AUROC, biopsies per 1,000) and safety (test FNR, sensitivity, guarantee violation rate).
+- Clearly label exploratory, debug-scale results separately from the planned 500-split estimate.
+
+## Risks and decisions
+
+- **Too few positive calibration examples:** report the count; do not claim the stated guarantee when the minimum sample requirement is unmet.
+- **GPU or time constraints:** prioritize ResNet-50, then run ViT-S/16 as a smaller pilot; do not mix protocols when comparing them.
+- **Unstable constrained optimization:** tune temperature, dual learning rate, and slack on training/validation only; retain BCE and nominal-level baselines.
+- **No gain from the regularizer:** report the negative result and ablations honestly.
+
+## Status (live tracker)
+
+The schedule above was not followed; this section records what actually exists and is updated as work lands. The proposal ([Proposal.pdf](Proposal.pdf)) puts analysis, slides, video and code at **4–13 Dec 2026**. Next steps for whoever picks this up are in [Handoff: next steps](#handoff-next-steps).
+
+Legend: `[x]` done and tested · `[~]` in progress · `[ ]` not started.
+
+### Week-1 items (original plan, re-mapped)
+
+- [x] Repository skeleton, pinned Python 3.12 environment, `requirements.txt`, `pytest.ini`
+- [x] ISIC 2020 (224 px) download + audit: 33,126 images, 584 positives, 2,056 patients, 0 corrupt, 433 duplicate groups (all within one patient)
+- [x] Patient-level 50/10/20/20 split, leakage test; split v1 (seed 0): cal 117 positives (103–133 over 200 seeds)
+- [x] Metrics: FNR, FPR, sensitivity, specificity, AUROC, biopsies per 1,000 (tests; AUROC checked against sklearn)
+- [x] NP umbrella rank/threshold API, `alpha_eff`, minimum-positive rule, tie flag (checked against the proposal's numbers and a Monte Carlo guarantee test)
+- [x] Image cache (uint8 memmap, 5 GB, rebuilt in 12 s), class-balanced batching, GPU augmentation, loader tests incl. "train loader never touches other splits"
+- [x] ResNet-50 / ViT-S/16 factory (timm, pretrained, 1-logit head); BCE / weighted-BCE / focal losses
+- [x] Training script: val-only model selection, fp32 scoring of val/cal/test once after training, per-run manifest (seed, git commit, versions, split meta, `alpha`, `delta`, `n_cal_pos`, `alpha_eff`); smoke run passes on MPS
+- [x] Offline evaluation: NP vs naive-rank vs Youden vs logit-0 thresholds, repeated patient-level cal/test re-splits, Wilson CIs, markdown table
+- [x] Plot code (test score distributions with thresholds, ROC with operating points, training curves) and `docs/DATA.md`
+- [x] ResNet-50 BCE / weighted BCE / focal baselines trained (8 epochs, ~22 min each; best val AUROC 0.875 / 0.859 / 0.885)
+- [x] ViT-S/16 BCE trained with the same protocol (19 min; best val AUROC 0.914, test 0.899)
+- [x] Evaluation (100 re-splits, exploratory) and plots (`outputs/results/`); write-up in [docs/week1_results.md](docs/week1_results.md)
+- [x] **Week-1 checkpoint reached:** baseline comparison + calibration validation. NP violation 0–4% vs naive rank 38–49%; guaranteed specificity 0.36–0.44.
+- [~] Fix fast overfitting. The validation-only sweep supports lower learning rates, shorter schedules and an optional sampling cap. Full sweep results are pending.
+- [ ] Re-run the evaluation at 500 re-splits and add a second training seed for the final table
+- [x] Data documentation (`docs/DATA.md`); split v1 is frozen (seed 0, `data/splits/v1`). Dataset manifest tag still needs a commit.
+
+### Week-2 items
+
+Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6).
+
+- [~] Nominal-level Lagrangian is implemented. Its multi-seed results are pending. Partial AUC and conformal risk training remain optional (step 4).
+- [x] Differentiable FNR/FPR surrogates, dual update, `alpha_eff`-constrained model (step 3)
+- [x] Positive-score memory bank + soft quantile-gap regulariser (+ CVaR / none ablations) (step 3)
+- [ ] 500 re-splits for the final estimate; calibration-size sweep (step 5)
+- [~] Grad-CAM and dual trajectory plots are implemented. Final results narrative, slides and video depend on the main runs (steps 5–6).
+
+### Decisions adopted (override the original plan)
+
+- **Data pipeline: Week-1 pipeline** (Kaggle 224 px ISIC 2020, split v1 seed 0) for all experiments — team decision, 5 Dec. Part A's official-ISIC pipeline is not used.
+- Split is **50/10/20/20** (train/val/cal/test) per the proposal, not 60/20/20.
+- **Calibration positives are counted per patient** (decision 5 Dec): the NP threshold uses **one randomly chosen melanoma image per calibration patient** (seeded). Split v1: n = 85 melanoma patients → k = 1, `α_eff` = 1/85 ≈ 1.2% (it was 117 images → k = 2, 1.7%). Image-level calibration is kept only as a labelled secondary analysis. Rationale and evidence: Step 2b.
+- Convention: flag a lesion when `score > t`, `t` = k-th lowest calibration-positive score; `alpha_eff = k/n`.
+- Scores are fp32 **logits** (sigmoid saturates and creates ties; ties break the NP continuity argument).
+- Model selection metric: validation AUROC. Training in fp32.
+- MedMNIST smoke test replaced by an ISIC-subset smoke test (`--smoke`).
+- Baseline definitions: `bce` = balanced sampler + BCE; `wbce` = natural sampling + `pos_weight = n_neg/n_pos`; `focal` = balanced sampler + focal (γ=2, no α).
+- Guarantee violations are reported two ways (test-FNR and pooled-population FNR) because a finite test set makes the first noisy and the pooled population makes the second optimistic; see `src/evaluation/evaluate.py`.
+- Runs recorded while the repo has uncommitted changes carry `git.dirty: true` in their manifest; commit before the final runs.
+
+### Progress log
+
+- **7 Dec** — implemented the validation-only tuning queue, primal-dual training and ablations, per-step dual logs and false-negative Grad-CAM. Verified the Kaggle cache and committed Week-1 split assignments locally. An abbreviated CPU pilot exercised both BCE and primal-dual training. Drafted the English slides and narration using the confirmed Week-1 results. The full optimization sweep and multi-seed runs still need compute.
+- **5 Dec** — calibration-size sweep (role C): `src/evaluation/sweep.py` + `plot_sweep`, 7 tests; Week-1 result: specificity falls with n while k = 1 (59 → 85), jumps at n = 93 (k = 2); image-level calibration violates δ at k = 2 (6–12%).
+- **5 Dec** — Step 2b done (role C): per-patient NP calibration in `evaluate.py` (+ `np_umbrella_image` secondary, patient-weighted FNR as primary violation estimand), manifest and split check count melanoma patients, 9 new tests; Week-1 scores re-evaluated at 500 re-splits into `results/week1_patient/`. Found that `tests/test_isic_data.py` (part A) fails to import `src.data.loaders`, which is not in the repo; not fixed (part A pipeline is unused).
+- **5 Dec** — skeleton, pinned env, data download/audit, split, NP calibration, metrics (53 tests).
+- **5 Dec** — data layer, models, losses, training script, evaluation module; ResNet-50 BCE/wBCE/focal baselines launched (epoch 0 of BCE: val AUROC 0.874, 160 s/epoch).
+- **5 Dec** — plots, `docs/DATA.md`, ViT-S/16 + evaluation + plots queued behind the ResNet runs (~85 min total queue).
+- **5 Dec** — all four baselines finished and evaluated. Fixed a pickle/object-dtype bug in `scores.npz` (patient ids now saved as str) and vectorised the Youden search. Results in `docs/week1_results.md`.
+- **5 Dec** — found that `.gitignore`'s unanchored `data/` rule also ignored `src/data/`, so commit `1d9310d` (pushed to `origin/chun`) lacks the data package and a fresh clone cannot import `src.data`. Fixed by anchoring to `/data/*`; checked with a simulated clone (47 passed, 22 data-dependent skipped).
+- **5 Dec** — decided to count calibration positives per patient (one random melanoma per calibration patient; split v1 n = 85, k = 1, α_eff ≈ 1.2%). Evidence: image-level calibration violated δ in 3 of 4 Week-1 models at 200 re-splits. Implementation is Step 2b.
+- **5 Dec** — team chose the Week-1 data pipeline for all experiments; README data section restructured (part A kept as reference, marked not used). Checked split v1: no duplicate copies among calibration melanomas; 117 images from 85 patients.
+- **5 Dec** — added `scripts/setup.sh` (one-command setup incl. release weights) and a README Quick start; tested on a fresh clone.
+- **5 Dec** — merged `chun` into `main` (README conflicts resolved by documenting both data pipelines).
+- **5 Dec** — pushed `947afd2` to `chun`; weights released as `week1-baselines`.
+- **5 Dec** — handoff prepared: Week-1 results bundled in `results/week1/` (committed), weights staged with checksums for separate transfer; next steps written below.
+
+## Handoff: next steps
+
+Start here. Do the steps in order: steps 3–5 depend on step 2.
+
+### State at handoff (5 Dec 2026)
+
+- Code: data pipeline, ResNet-50 / ViT-S/16 training, NP calibration, metrics, evaluation, plots. `python -m pytest` → 69 passed.
+- Results: four baselines, 100 re-splits, in [`results/week1/`](results/week1/) and [docs/week1_results.md](docs/week1_results.md). Headline: NP threshold violates 0–4% of re-splits (target ≤ 5%), naive rank 38–49%; guaranteed specificity 0.36–0.44.
+- Open problem: **fast overfitting** (best val epoch 0–3; ViT train loss 0.38 → 0.02 while val AUROC falls 0.914 → 0.894).
+- Runtime on an M4 Pro (MPS): ~160 s/epoch for ResNet-50, ~140 s for ViT-S/16; ~20 min per 8-epoch run.
+
+### Setup for a new machine
+
+```bash
+git clone https://github.com/chikien07012006/Guarantee-aware-medical-screening.git
+cd Guarantee-aware-medical-screening
+scripts/setup.sh            # env, Kaggle data, split v1 check, cache, release weights, tests
+source .venv/bin/activate
+python -m src.training.train --config configs/resnet50_bce.yaml --smoke
+```
+
+Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `--skip-data`). Details: README → Quick start.
+
+### Step 1 — Commit and tag
+
+- [x] Code, configs, tests, docs and both PDFs committed in `1d9310d` (branch `chun`).
+- [x] Follow-up commit `947afd2` on `chun`: `.gitignore` fix + `src/data/` (missing from `1d9310d`), `results/week1/`, handoff plan.
+- [x] Weights published as the public GitHub Release [`week1-baselines`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines) (tag at `947afd2`; download + checksums + loading verified).
+- [x] Merged `chun` into `main` (5 Dec). `main` also contains `cc03d9d` "part A": an official-ISIC data pipeline (full resolution, duplicates removed, seed 42, manifest + checksums, `src/reproducibility.py` run recorder, calibration-size sweep).
+- [x] **Data pipeline chosen (team decision, 5 Dec): the Week-1 pipeline** (Kaggle 224 px, `src/data/split.py`, split v1 seed 0, duplicates kept). All experiments, including the final results, use it; the Week-1 baselines need no re-run.
+- [x] **Calibration positives: counted per patient** (decision 5 Dec, see Step 2b and "Decisions adopted").
+- [x] Read [`2026_DL_Project.pdf`](2026_DL_Project.pdf) and incorporate the final deliverables in Step 6.
+- Done when: `git status` is clean, so new runs record `dirty: false`.
+
+### Step 2 — Fix overfitting (before anything else)
+
+- [x] Add a small sweep: `lr` ∈ {1e-4, 3e-5, 1e-5} × `epochs` ∈ {3, 8}, with an optional `--epoch-size`. Run `python -m src.training.experiments --stage tune`.
+- [~] Select by validation AUROC. The runner prevents calibration and test scoring in tuning mode. Complete the sweep before choosing the final schedule.
+- [ ] Re-train the four baselines with the chosen setting; re-run `src.evaluation.evaluate` (100 re-splits).
+- Files: `configs/*.yaml`, `src/training/train.py` (`DEFAULTS`).
+- Done when: val AUROC no longer peaks at epoch 0 and the new baseline table replaces `results/week1/` (keep week 1 for comparison, write to `results/week2/`).
+- Why first: the primal-dual constraint is evaluated on training data; if training melanomas are memorised, the constraint looks satisfied and λ collapses to 0.
+
+### Step 2b — Patient-level calibration (implements the 5 Dec decision; no GPU, can run in parallel with Step 2)
+
+**Decision.** The NP threshold is computed from **one randomly chosen melanoma image per calibration patient**, not from all calibration melanoma images. Image-level results are reported only as a secondary analysis labelled "assumes independent images".
+
+**Why.** The guarantee `P(FNR > α) ≤ δ` assumes the calibration positives are independent. In split v1 the 117 calibration melanoma images come from 85 patients (22 patients contribute 54 images; up to 5 per patient), and a patient's melanomas score alike (ViT: within-patient variance of melanoma logits 4.3 vs 8.7 between patients). Measured on the Week-1 scores (200 patient-level re-splits, exploratory, violations judged by image-level test FNR):
+
+| Run | Violation, all images (a) | Violation, one per patient (b) | NP specificity (a) → (b) |
+| --- | --- | --- | --- |
+| ResNet-50 BCE | 4.5% | 0.5% | 0.365 → 0.192 |
+| ResNet-50 wBCE | 5.5% | 2.0% | 0.441 → 0.405 |
+| ResNet-50 focal | 6.5% | 2.5% | 0.434 → 0.349 |
+| ViT-S/16 BCE | 7.5% | 2.0% | 0.415 → 0.275 |
+
+Image-level calibration reaches or exceeds δ = 5% for three of four models; per-patient calibration stays well inside it. The cost is lower specificity, because with n ≈ 85 the rank drops to k = 1 (the threshold is the lowest calibration melanoma score; k = 2 would need ≥ 93). That cost is what the proposed method (Step 3) targets.
+
+**What the guarantee then says:** for a new patient from the same population and one of their melanomas chosen at random, the probability it is missed is ≤ 5%, with 95% confidence over the calibration draw.
+
+Counts are stable: every split seed gives exactly 85 melanoma patients in calibration (the split stratifies patients), every evaluation re-split gives 86; always ≥ 59, always k = 1.
+
+Tasks:
+- [x] `src/evaluation/evaluate.py`: add `one_positive_per_patient(patients, y, rng)` (seeded; for the single split use seed 0, for re-split r use the re-split's rng). `thresholds()` takes the patient array; `np_umbrella` (primary) uses the per-patient subset; add `np_umbrella_image` = current image-level rule (secondary). `naive_rank` uses the same per-patient subset as `np_umbrella` so the comparison is like for like.
+- [x] Violation estimand: primary = **patient-weighted** test FNR (each test melanoma patient weighs 1, averaged over their melanomas), which matches the guarantee above; also report image-level test FNR and the pooled-population FNR.
+- [x] `src/training/train.py` manifest: record `n_cal_pos_images` and `n_cal_pos_patients`; compute `alpha_eff` from **patients** (split v1: 85 → 1/85 ≈ 0.0118).
+- [x] `src/data/split.py` `make_split`: check the ≥ 59 minimum on melanoma **patients** in calibration, not images.
+- [x] Tests: subset has exactly one image per positive patient and only calibration rows; deterministic given the seed; split v1 gives n = 85, k = 1; `alpha_eff` = 1/85.
+- [x] Re-evaluate the Week-1 scores with the new protocol (offline, minutes) into `results/week1_patient/` so the report can show image-level vs per-patient side by side. From Step 2 on, all results use the new protocol.
+- Done when: tests pass and `results/week1_patient/results.md` reproduces the per-patient column above (to within re-split noise).
+- **Done (5 Dec, role C).** 500 re-splits: per-patient violation 1.6–2.6% (test patient FNR), image-level 4.6–7.4% (3 of 4 models > 5%); NP specificity per patient 0.21 / 0.41 / 0.36 / 0.27 (BCE / wBCE / focal / ViT). Table and notes: [`results/week1_patient/README.md`](results/week1_patient/README.md). The table above (200 re-splits) differs from the 500-split numbers by re-split noise only; specificities agree to ±0.01.
+- Implementation notes: the per-patient pick in re-splits uses its own random stream (`default_rng([seed, 1])`), so re-split masks equal the image-level protocol's; `thresholds(..., cal_patients=None)` treats each image as its own patient; `naive_rank` uses the per-patient subset, `youden` all cal images. Manifest field `n_cal_pos` now means melanoma **patients** (also written as `n_cal_pos_patients`, plus `n_cal_pos_images`); Week-1 manifests still hold the old image count (117) and `alpha_eff` 2/117 — `evaluate.py` recomputes both from `scores.npz`. `split.json` counts gain `positive_patients`.
+
+### Step 3 — Implement the primal-dual loss (proposal slide 7)
+
+`L = FPR_τ(θ,t) + λ·(FNR_τ(θ,t) − α_eff + ξ) + β·R_QG(θ)`
+
+- [x] `src/training/primal_dual.py`: sigmoid surrogates `σ((t−s)/τ)` for FNR and `σ((s−t)/τ)` for FPR; dual ascent `λ ← max(0, λ + η·(FNR_τ − α_eff + ξ))`.
+- [x] The rolling bank keeps up to 512 detached melanoma logits from training batches.
+- [x] The training cutoff is the `ceil(target × current bank size)`-th lowest bank score. See the [README](README.md#week-2-experiments) for the gradient and calibration details.
+- [x] `R_QG` penalizes the gap between the bank median and the training cutoff. CVaR and no-regularizer variants support the ablation.
+- [x] `α_eff` from `src.calibration.np_umbrella.alpha_eff(n, α, δ)` with **n = calibration melanoma patients** (split v1 gives 1/85).
+- [x] The toy test trains synthetic scores until the FNR surrogate enters its budget and the multiplier settles.
+- [x] `loss: primal_dual` writes λ, `FNR_τ`, `FPR_τ` and the training cutoff to `primal_dual.csv`.
+- [~] A single-seed ResNet-50 CPU pilot ran 12 optimizer steps per model and selected checkpoints on 384 validation images containing four melanomas. With all melanoma images and 512 randomly sampled benign images per evaluation split, mean NP specificity over 500 re-splits was 0.54% for primal-dual and 0.56% for BCE. Both reached their best validation AUROC at epoch 0 and the multiplier was still increasing. Complete `python -m src.training.experiments --stage pilot` to tune τ, η, ξ and β and assess convergence over full runs.
+- Done when: the toy test passes and a pilot run shows λ converging, with val AUROC not worse than BCE.
+
+### Step 4 — Main experiments
+
+- [ ] Proposed method vs BCE / weighted BCE / focal, ResNet-50 and ViT-S/16, **≥ 2 training seeds** (`--seed 1`).
+- [~] Nominal-level Lagrangian and `α_eff` without a regularizer provide the matched target comparison. The queue also includes the quantile-gap and CVaR ablations. Run `python -m src.training.experiments --stage final` after selection.
+- [ ] Optional if time: partial-AUC and conformal-risk-training baselines.
+- The default queue has 12 schedule trials, 10 constrained pilots and 28 final runs. The Week-1 eight-epoch runs took about 20 minutes each on an M4 Pro; use the selected epoch budgets and target hardware to estimate the total.
+- Done when: every configuration has ≥ 2 seeds with `scores.npz` and a clean (`dirty: false`) manifest.
+
+### Step 5 — Final evaluation and figures
+
+- [ ] `--splits 500` for every run (the final estimate; label 100-split results as exploratory).
+- [~] Calibration-size sweep (`src/evaluation/sweep.py`, done on Week-1 scores → `results/week1_patient/sweep/`; re-run on final models): subsample calibration melanoma **patients** (e.g. n ∈ {59, 70, 85}; 85 is the maximum in split v1) to show how the guarantee cost changes with n (RQ1). The image-level secondary analysis can extend the curve to 117, labelled as assuming independence.
+- [~] Figure commands for score distributions, guaranteed specificity vs n, λ trajectories and false-negative Grad-CAM are in the [README](README.md#week-2-experiments). Re-run on the final models.
+- [ ] Report both violation estimates (test FNR and pooled FNR) and say why (see `src/evaluation/evaluate.py`).
+- Done when: one table answers RQ1 (violation rates, cost vs n) and RQ2 (specificity at the guaranteed threshold, proposed vs baselines).
+
+### Step 6 — Report, slides, video (deadline 13 Dec)
+
+- [ ] Complete the English results narrative with numerical and qualitative evidence from Steps 4–5. Cover the question, dataset, model design, experiments and conclusions. Report negative results and discuss 224 px resolution, the single dataset, the i.i.d. assumption and reuse of a finite pool.
+- [ ] Export final slides as PDF and prepare the in-class version for up to five minutes on 15 or 17 Dec. The course brief lists fifteen minutes for the recorded final video in Sections 3.2 and 4, and five minutes in the submission bullet of Section 3.2. A recording of up to five minutes satisfies both limits.
+- [ ] Package the English slides, video and source code as `Final_[studentIDs].zip`. The team uploads it to Google Drive and shares the link with the instructor by 13 Dec.
+
+### Decisions already made (do not revisit without reason)
+
+See "Decisions adopted" above. In particular: Week-1 data pipeline (Kaggle 224 px, split v1 seed 0); 50/10/20/20 patient split; **calibration positives counted per patient (one random melanoma per calibration patient, n = 85, k = 1, α_eff ≈ 1.2%)**; flag if `score > t`; logits not probabilities; model selection on val AUROC; cal/test scored once after training; ChestX-ray14 is optional.

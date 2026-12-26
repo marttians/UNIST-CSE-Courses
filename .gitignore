@@ -1,0 +1,15 @@
+**/.git/
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.ipynb_checkpoints/
+**/target/
+**/.bsp/
+**/.idea/
+**/.vscode/
+*.py[cod]
+*.class
+*.o
+*.out
+.DS_Store

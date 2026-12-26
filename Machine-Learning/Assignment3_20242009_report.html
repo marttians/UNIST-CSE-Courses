@@ -1,0 +1,313 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CSE36301 Assignment 3 Report</title>
+  <style>
+    @page { size: A4; margin: 17mm 15mm; }
+    body { font-family: Arial, sans-serif; color: #222; line-height: 1.38; font-size: 10.5pt; }
+    h1 { font-size: 22pt; margin: 0 0 4px; color: #17324d; }
+    h2 { font-size: 15pt; margin-top: 18px; color: #17324d; border-bottom: 1px solid #d0d7de; padding-bottom: 3px; }
+    h3 { font-size: 12pt; margin-bottom: 6px; color: #2f4f66; }
+    .meta { color: #555; margin-bottom: 18px; }
+    .figure { margin: 10px 0 12px; text-align: center; page-break-inside: avoid; }
+    .figure img { max-width: 100%; max-height: 93mm; }
+    .caption { font-size: 9pt; color: #555; margin-top: 4px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+    table.data-table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.2pt; }
+    table.data-table th { background: #e8eef5; color: #17324d; }
+    table.data-table th, table.data-table td { border: 1px solid #cbd5df; padding: 4px 6px; text-align: left; }
+    .note { background: #f6f8fa; border-left: 4px solid #5a7ea5; padding: 8px 10px; margin: 8px 0; }
+    .small { font-size: 9pt; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>CSE36301 Machine Learning Assignment 3 Report</h1>
+  <div class="meta">Student ID: 20242009<br>Dataset: Breast Cancer Wisconsin from scikit-learn (569 samples, 30 features)</div>
+
+  <h2>1. Ensemble Learning</h2>
+  <h3>Implementation Summary</h3>
+  <p>A Decision Tree classifier was implemented from scratch using Gini impurity. Bagging was implemented with bootstrap sampling and majority voting over multiple Decision Trees. AdaBoost was implemented with decision stumps, weighted error, model weights, sample-weight updates, and a weighted final vote. Random Forest was used as the sklearn ensemble baseline.</p>
+
+  <h3>Main Accuracy Comparison</h3>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Accuracy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Decision Tree</td>
+      <td>0.912</td>
+    </tr>
+    <tr>
+      <td>Random Forest</td>
+      <td>0.956</td>
+    </tr>
+    <tr>
+      <td>Bagging</td>
+      <td>0.947</td>
+    </tr>
+    <tr>
+      <td>AdaBoost</td>
+      <td>0.956</td>
+    </tr>
+  </tbody>
+</table>
+  <div class="figure"><img src="report_assets/accuracy_comparison.png"><div class="caption">Accuracy comparison of the four ensemble-related models.</div></div>
+  <p>Random Forest and AdaBoost achieved the highest ensemble accuracy in this run. The single Decision Tree was weaker because one tree has higher variance and is more sensitive to individual splits. Bagging improved over the single tree by averaging multiple bootstrap-trained trees.</p>
+
+  <h3>Feature Importance</h3>
+  <div class="figure"><img src="report_assets/feature_importance.png"><div class="caption">Feature importances from the Random Forest model.</div></div>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Rank</th>
+      <th>Feature</th>
+      <th>Importance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>worst area</td>
+      <td>0.140</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>worst concave points</td>
+      <td>0.130</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>worst radius</td>
+      <td>0.098</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>mean concave points</td>
+      <td>0.091</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>worst perimeter</td>
+      <td>0.072</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>mean perimeter</td>
+      <td>0.070</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>mean radius</td>
+      <td>0.069</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>mean concavity</td>
+      <td>0.058</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>mean area</td>
+      <td>0.049</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>worst concavity</td>
+      <td>0.034</td>
+    </tr>
+  </tbody>
+</table>
+  <div class="figure"><img src="report_assets/top10_features.png"><div class="caption">Top 10 most important Random Forest features.</div></div>
+  <p>Training Random Forest with only the top 10 features gave an accuracy of <b>0.956</b>, compared with <b>0.956</b> using all 30 features. This indicates that much of the predictive signal is concentrated in the highest-importance features.</p>
+
+  <h3>Stability Under Different Test Sizes and Estimator Counts</h3>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Mean Accuracy</th>
+      <th>Std. Dev.</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Random Forest</td>
+      <td>0.939</td>
+      <td>0.009</td>
+    </tr>
+    <tr>
+      <td>Bagging</td>
+      <td>0.940</td>
+      <td>0.013</td>
+    </tr>
+    <tr>
+      <td>AdaBoost</td>
+      <td>0.947</td>
+      <td>0.013</td>
+    </tr>
+  </tbody>
+</table>
+  <div class="figure"><img src="report_assets/ensemble_stability.png"><div class="caption">Mean accuracy as the test size changes. Each point averages over n_estimators = [5, 10, 20].</div></div>
+  <p>Random Forest had the lowest standard deviation across the tested settings, so it was the most stable ensemble method in this experiment. AdaBoost had a slightly higher mean accuracy, but it was more sensitive to the number of estimators and the train/test split.</p>
+
+  <h2>2. Dimension Reduction</h2>
+  <h3>PCA Implementation and Visualization</h3>
+  <p>PCA was implemented from scratch by centering the data, computing the covariance matrix, performing eigen decomposition, sorting eigenvectors by descending eigenvalues, and projecting the data onto the selected principal components.</p>
+  <div class="figure"><img src="report_assets/pca_2d.png"><div class="caption">Two-dimensional PCA projection of the standardized training data.</div></div>
+  <p>The first two principal components retained <b>0.6336</b> of the total variance. The two-dimensional plot shows partial class separation, but the overlap indicates that two components are not enough to preserve all discriminative information.</p>
+
+  <h3>Variance and Random Forest After PCA</h3>
+  <p>The number of principal components needed to retain more than 95% variance was <b>10</b>.</p>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Feature Set</th>
+      <th>Random Forest Accuracy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Original 30 features</td>
+      <td>0.956</td>
+    </tr>
+    <tr>
+      <td>Top 10 RF-selected features</td>
+      <td>0.956</td>
+    </tr>
+    <tr>
+      <td>10 PCA components</td>
+      <td>0.930</td>
+    </tr>
+  </tbody>
+</table>
+  <div class="figure"><img src="report_assets/pca_feature_comparison.png"><div class="caption">Random Forest performance with original features, selected features, and PCA components.</div></div>
+  <p>Random Forest performed better with the original features and the top RF-selected features than with PCA components. PCA preserves total variance, but high variance directions are not always the most discriminative directions for classification. Feature importance selection kept the original highly predictive variables, which was more effective for Random Forest on this dataset.</p>
+
+  <h2>3. Neural Network</h2>
+  <h3>MLP Training</h3>
+  <p>A simple feed-forward MLP was trained using one hidden layer, ReLU activation, cross-entropy loss, and Adam optimization.</p>
+  <div class="figure"><img src="report_assets/mlp_training_curve.png"><div class="caption">Training loss and test accuracy curve for hidden_dim = 16 and lr = 0.001.</div></div>
+
+  <h3>Hidden Dimension and Learning Rate Analysis</h3>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>hidden_dim</th>
+      <th>learning_rate</th>
+      <th>final_accuracy</th>
+      <th>best_accuracy</th>
+      <th>final_loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>16</td>
+      <td>0.001</td>
+      <td>0.956</td>
+      <td>0.974</td>
+      <td>0.038</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>0.010</td>
+      <td>0.956</td>
+      <td>0.974</td>
+      <td>0.003</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>0.100</td>
+      <td>0.939</td>
+      <td>0.974</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>0.001</td>
+      <td>0.956</td>
+      <td>0.965</td>
+      <td>0.031</td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>0.010</td>
+      <td>0.956</td>
+      <td>0.965</td>
+      <td>0.001</td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>0.100</td>
+      <td>0.956</td>
+      <td>0.974</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <td>64</td>
+      <td>0.001</td>
+      <td>0.956</td>
+      <td>0.965</td>
+      <td>0.020</td>
+    </tr>
+    <tr>
+      <td>64</td>
+      <td>0.010</td>
+      <td>0.956</td>
+      <td>0.965</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <td>64</td>
+      <td>0.100</td>
+      <td>0.947</td>
+      <td>0.956</td>
+      <td>0.000</td>
+    </tr>
+  </tbody>
+</table>
+  <div class="figure"><img src="report_assets/mlp_grid.png"><div class="caption">Best MLP test accuracy for each hidden dimension and learning rate.</div></div>
+  <p>The best MLP setting in this experiment was hidden_dim = <b>16</b> and learning rate = <b>0.001</b>, with best accuracy <b>0.974</b>. Lower learning rates were stable but learned more slowly, while lr = 0.1 could reach high accuracy but was less stable across settings.</p>
+
+  <h3>Final Model Selection</h3>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Accuracy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Decision Tree</td>
+      <td>0.912</td>
+    </tr>
+    <tr>
+      <td>Random Forest</td>
+      <td>0.956</td>
+    </tr>
+    <tr>
+      <td>Bagging</td>
+      <td>0.947</td>
+    </tr>
+    <tr>
+      <td>AdaBoost</td>
+      <td>0.956</td>
+    </tr>
+    <tr>
+      <td>MLP (best)</td>
+      <td>0.974</td>
+    </tr>
+  </tbody>
+</table>
+  <p>By the best observed test accuracy, the MLP was the strongest model in this run. However, Random Forest is also highly suitable for this tabular dataset because it achieved strong accuracy with little tuning, was stable across split settings, and gives interpretable feature importances. Therefore, the best practical choice is Random Forest when interpretability and robustness are important, while the MLP is competitive when tuning and scaling are allowed.</p>
+
+  <h2>Conclusion</h2>
+  <p>The experiments show that ensemble methods improve over a single Decision Tree through variance reduction and error correction. PCA reduced dimensionality effectively, but it did not improve Random Forest accuracy compared with using the original or selected features. The MLP achieved the best peak accuracy after scaling and tuning, but its performance depended more strongly on hyperparameters than Random Forest.</p>
+</body>
+</html>

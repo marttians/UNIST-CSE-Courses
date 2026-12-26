@@ -1,0 +1,23 @@
+Parking enforcement in Uijeongbu
+CSE304 | 20242009 | Seven slides, approximately 4–5 minutes
+
+1. Research question (0:00–0:30)
+I studied when parking and stopping violations were recorded in Uijeongbu. The city uses several enforcement channels, and the observed pattern depends on which channel supplies the record. My question has two parts. How does recording time vary by method, and do similar daily hourly profiles recur in a later period?
+
+2. Data and preparation (0:30–1:05)
+The Korean Public Data Portal CSV contains 251,375 rows from January 2024 through June 12, 2026. About 47 percent are fixed CCTV. Vehicle CCTV and citizen reports account for almost all the rest. About 72 percent of coordinate pairs are missing, and almost every geocoded row comes from vehicle CCTV. The main run kept 5,217 repeated rows because the file has minute-level timestamps and no event ID. A sensitivity run drops the repeats.
+
+3. Exploratory analysis (1:05–1:45)
+The hourly chart expresses each hour as a proportion of its own method's records. Fixed cameras peak at 14:00, vehicle cameras at 15:00, and citizen reports at 20:00. Vehicle cameras have only six weekend records in the full CSV. The peaks and the weekday contrast motivate looking separately at each date and method. The pooled counts reflect the mix of enforcement channels operating or reporting.
+
+4. Design (1:45–2:25)
+For every date and method pair, divide each hourly count by the daily total. Every profile sums to one, which makes timing comparable across days with different volumes. The minimum of 20 records limits the effect of very small samples. The model was selected and fitted on 2024 and 2025. The 2026 profiles go to the fixed centroids to test transfer. Two clusters gave the highest silhouette, 0.405, which indicates moderate separation. Assignment agreement across the 12 stability rounds was exact.
+
+5. Profiles (2:25–3:10)
+The daytime shape is concentrated at 10:00 and between 14:00 and 16:00. The other shape is more spread out and peaks at 20:00. Vehicle cameras fall into the daytime cluster on all eligible days. Almost all citizen reports fall into the evening-weighted cluster. Fixed cameras contribute to both groups. Every eligible fixed-camera weekend falls into the daytime cluster in both periods, while most eligible fixed-camera weekdays in 2026 are evening-weighted.
+
+6. Evaluation (3:10–3:55)
+In 2026, the silhouette is 0.424. The two K-means centroids summarize recurring shapes. The three method averages use the known enforcement method and give a lower reconstruction loss. In the sensitivity runs, dropping repeats, using thresholds of 10 and 40, and matching calendar coverage preserved assignments for shared profiles. The centroids could still shift.
+
+7. Closing (3:55–4:30)
+The evidence supports two recurring recording profiles and shows that fixed CCTV has a weekday and weekend split. Recorded activity reflects both violations and how the city detects them. We have no exposure data for camera or patrol operations, and the 2026 file is partial. With camera operating hours and independent parking counts, a future analysis could begin to estimate violation rates separately from enforcement activity.

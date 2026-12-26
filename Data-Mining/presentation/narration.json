@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Parking enforcement in Uijeongbu",
+    "paragraphs": [
+      "Hello. My project looks at when parking and stopping violations were recorded in Uijeongbu, South Korea. The city uses fixed cameras, vehicle-mounted cameras, citizen reports, and manual enforcement. Each method gives us a different view of the same city.",
+      "I wanted to answer two questions. How does the time of day vary by enforcement method? And can we identify daily patterns that show up again in a later period? To answer those questions, I used city records from January 2024 through June 12, 2026."
+    ]
+  },
+  {
+    "title": "A citywide log with uneven coordinate coverage",
+    "paragraphs": [
+      "The Korean Public Data Portal file contains 251,375 entries. The table shows the original counts. Fixed cameras account for about 47 percent of the records, vehicle cameras for 28 percent, and citizen reports for 25 percent. There are 93 manual enforcement records.",
+      "About 72 percent of entries lack coordinates, and almost every geocoded entry comes from a vehicle camera. The analysis keeps rows with missing coordinates because it uses the time and method. It also keeps 5,217 exact repeats. The timestamps are only recorded to the minute, and the file has no event ID, so different incidents could have identical rows. Slide ten checks what happens when those rows are removed."
+    ]
+  },
+  {
+    "title": "Recording patterns vary by hour and method",
+    "paragraphs": [
+      "Look at the chart on the left. Each line shows what fraction of a method’s records occurred in each hour. Fixed cameras peak at two p.m., vehicle cameras at three p.m., and citizen reports at eight p.m. Across all methods, the peak is two p.m., with 39,490 records.",
+      "On the right, the bars show the mean number of records per calendar date for each day of the week. Vehicle cameras account for only six weekend records in the entire file. Citizen reporting is higher on weekends. These differences explain why I compare methods separately and use the day of the week to interpret the clusters."
+    ]
+  },
+  {
+    "title": "Recording volume changed over time",
+    "paragraphs": [
+      "The line shows the average number of records per day for each month. One striking feature is the drop in the second half of 2025. That made it worth testing whether similar hourly patterns still appear when the daily volume changes.",
+      "The file stops on June 12, 2026. For a fairer volume comparison, the box on the right uses January 1 through June 11 for all three years, with leap day removed. The averages were 311, 355, and 211 records per day. Several factors, including how often the methods were used, could explain that change."
+    ]
+  },
+  {
+    "title": "Cluster the shape of each day’s recording",
+    "paragraphs": [
+      "Each profile represents one date and one enforcement method. The numerator in the formula is the count for one hour. The denominator is the total for that date and method. The shares sum to one, so days with different totals can still have similar timing.",
+      "A profile needs at least 20 records because a few events can dominate the shares on low-count days. Euclidean distance compares shares at the same hours, and K-means represents each group by its average profile. The models were selected and fitted on 2024 and 2025. Assigning the 2026 profiles to those same centroids tests whether the historical patterns carry forward."
+    ]
+  },
+  {
+    "title": "Two clusters give the clearest split",
+    "paragraphs": [
+      "The comparison covered two through eight clusters. Silhouette measures how close profiles are to their own cluster and how far away they are from the nearest other cluster. Two clusters had the highest score on the development data. The score of 0.405 indicates moderate separation here.",
+      "The adjusted Rand index, or A-R-I, answers a different question: does the grouping stay stable when the training dates change? In each round, two models were fitted on different samples of development dates. Both assigned profiles for the same held-out dates. For two clusters, the A-R-I was exactly one in all twelve rounds. The assignments agreed even though the groups themselves were only moderately separated."
+    ]
+  },
+  {
+    "title": "One profile peaks by day, the other at 20:00",
+    "paragraphs": [
+      "The green line shows the daytime profile. It has a morning peak at ten a.m., and its largest shares are between two and four p.m. Every eligible vehicle-camera profile in the development period was assigned to this group.",
+      "The orange line shows the evening-weighted profile. Its largest share occurs at eight p.m. Nearly every citizen-report profile falls into this group. The counts on the right show that fixed cameras appear in both clusters. So the two profiles capture similarities across methods as well as differences within a method."
+    ]
+  },
+  {
+    "title": "Fixed CCTV contributes to both profiles",
+    "paragraphs": [
+      "This slide zooms in on fixed cameras. All 188 eligible weekend profiles from 2024 and 2025 are daytime. The same pattern holds for all 46 eligible weekend profiles in 2026.",
+      "Weekdays tell a different story. In 2026, 108 of the 114 eligible fixed-camera weekdays are evening-weighted. So even within fixed CCTV, the pattern changes depending on the day of the week. This tells us when the records in this dataset tend to appear. The file has no operating schedule for individual cameras."
+    ]
+  },
+  {
+    "title": "Method averages fit 2026 more closely",
+    "paragraphs": [
+      "On the 427 profiles from 2026, the silhouette was 0.424. I’ll focus on the reconstruction comparison here. The loss is the average squared distance from each profile to the reference pattern used to represent it. Lower means a closer fit.",
+      "The three method averages use the known enforcement method to choose a prototype. They scored about 0.046. K-means uses the nearest of two centroids, based on the profile’s hourly shares, and scored about 0.049. Both were fitted on 2024 and 2025. The method averages reconstruct the holdout profiles more closely. K-means answers the question about recurring shapes that can appear across methods."
+    ]
+  },
+  {
+    "title": "Cluster assignments held across four checks",
+    "paragraphs": [
+      "Four checks looked at dropping exact repeats, lowering the threshold to 10, raising it to 40, and using the same January-to-June dates each year.",
+      "For each change, the model was fitted again on development data. The comparison matched the same date and method in the original and revised results and kept the two time periods separate. A-R-I was exactly one throughout. That means the shared profiles stayed grouped the same way. The hourly shares of the centroids could still shift."
+    ]
+  },
+  {
+    "title": "Enforcement channels shape the observed peaks",
+    "paragraphs": [
+      "The project found two recurring hourly profiles. Vehicle-camera records tend to follow the daytime pattern, and citizen reports mostly follow the evening-weighted pattern. Fixed cameras show the clearest weekday and weekend difference.",
+      "The records combine parking behavior with the way violations are detected or reported. Camera coverage varies, and the 2026 records stop in June. To estimate how common violations actually are at different times, I would combine camera operating hours and patrol schedules with independent observations of parking. That would help separate how often violations occur from how often they get recorded."
+    ]
+  },
+  {
+    "title": "LLM Usage",
+    "paragraphs": [
+      "I supplied the proposal and course brief. Codex helped turn the planned analysis into Python code, calculate the metrics, make the charts, and format the presentation. Codex also helped draft this script and independently checked counts and metrics. I reran the analysis pipeline, inspected the intermediate data and hourly profiles, verified the clustering metrics, and reviewed the interpretation of the results.",
+      "The method-average comparison changed the conclusion. It gave a lower error on the 2026 profiles. The result supports using K-means to describe recurring shapes, while the method averages give a closer reconstruction on the holdout. Thank you for listening."
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Local submission copies, recordings and video assembly files
+/Final 20242009*/
+/Final 20242009.zip
+*.mp4
+/list.txt

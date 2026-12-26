@@ -1,0 +1,470 @@
+        +---------------------------+
+        | CS 140                    |
+        | PROJECT 3: VIRTUAL MEMORY |
+        | DESIGN DOCUMENT           |
+        +---------------------------+
+
+---- GROUP ----
+
+>> Fill in the names and email addresses of your group members.
+
+FirstName LastName <email@domain.example>
+FirstName LastName <email@domain.example>
+FirstName LastName <email@domain.example>
+
+---- PRELIMINARIES ----
+
+>> If you have any preliminary comments on your submission, notes for the
+>> TAs, or extra credit, please give them here.
+
+>> Please cite any offline or online sources you consulted while
+>> preparing your submission, other than the Pintos documentation, course
+>> text, lecture notes, and course staff.
+
+      PAGE TABLE MANAGEMENT
+      =====================
+
+---- DATA STRUCTURES ----
+
+>> A1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+struct frame_entry {
+    void *phys_page;
+    struct thread *own;
+    void *user_page; //user virtual address
+    bool pinned;
+};
+Tracks a physical memory page, mapping it to its owning thread and virtual address while using a pinned flag to prevent eviction during I/O.
+struct page_table {
+    void *user_page; //user virtual address
+    bool writable;
+
+    enum state_page state;  //status, location of data
+
+    struct file *file;
+    off_t file_offset;
+    size_t zero_byte;
+    size_t read_byte;
+    size_t ind_swap; //metadata swapped
+    int mapid;
+    bool dirty;
+};
+Represents a single virtual page, storing lifecycle states, disk offsets for lazy loading, swap slots, memory-mapped file IDs, and dirty status.
+
+struct sup_page_table {
+    struct page_table **entries;   //array of pointers for lookup
+    size_t capacity;
+    size_t count;
+};
+A dynamically resizable per-process directory tracking all virtual pages to resolve page faults and manage cleanup on thread exit.;
+---- ALGORITHMS ----
+
+>> A2: In a few paragraphs, describe your code for locating the frame,
+>> if any, that contains the data of a given page.
+To locate the frame containing a given virtual page, the kernel first queries the current thread’s Supplemental Page Table (SPT) using the page's virtual address to find its struct page_table entry.
+
+If the page's state is active in physical memory, the kernel retrieves its exact physical frame using the hardware page directory (pagedir_get_page). The global frame table can also confirm this location by searching for a struct frame_entry where the owner and user virtual address match.
+If the SPT indicates the page is not in memory no physical frame currently exists. The kernel then triggers a page fault to allocate a fresh frame from the frame table, populates it from disk or swap, and updates the translation tables.
+
+>> A3: How does your code coordinate accessed and dirty bits between
+>> kernel and user virtual addresses that alias a single frame, or
+>> alternatively how do you avoid the issue?
+When the kernel needs to check or clear the accessed or dirty bits for a specific frame, it does not look at the kernel virtual address alias. Instead, it queries the current thread's hardware page directory via pagedir_is_accessed(), pagedir_is_dirty(), pagedir_set_accessed(), and pagedir_set_dirty(), passing the user_page address stored inside the matching struct frame_entry.
+
+---- SYNCHRONIZATION ----
+
+>> A4: When two user processes both need a new frame at the same time,
+>> how are races avoided?
+ When two processes request a frame simultaneously, the first process claims the lock while the second process is forced to block and wait. The holding process can then safely check physical memory, run the clock eviction algorithm to evict a victim page to disk if memory is full, and register the new allocation in the frame table without any data corruption. Once the frame is secured, the lock is released, allowing the waiting process to wake up and execute its own allocation cycle with an accurate, fully updated view of physical memory.
+
+---- RATIONALE ----
+
+>> A5: Why did you choose the data structure(s) that you did for
+>> representing virtual-to-physical mappings?
+We chose a dynamically resizable array of pointers for the Supplemental Page Table (struct sup_page_table) and a global array for the frame table to balance simplicity, low kernel overhead, and predictable lookup speeds.
+An array structure allows us to quickly index and retrieve page metadata during a page fault without the heavy pointer. It also minimizes memory allocation overhead inside the kernel.
+           PAGING TO AND FROM DISK
+           =======================
+
+---- DATA STRUCTURES ----
+
+>> B1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+
+struct frame_entry {
+    void *phys_page;
+    struct thread *own;
+    void *user_page;
+    bool pinned;
+};
+
+phys_page: kernel virtual address of the physical frame.
+own: thread that owns the user page currently stored in this frame.
+user_page: user virtual page mapped to this frame.
+pinned: prevents eviction while the frame is being loaded or installed.
+
+static struct frame_entry f_table[1024];
+static struct lock frame_lock;
+static struct lock vm_lock;
+static size_t num_frames;
+static size_t clock_hand;
+
+f_table: global frame table for user frames.
+frame_lock: protects frame table metadata.
+vm_lock: serializes page faults, eviction-sensitive VM operations, and mmap changes.
+num_frames: number of frame table entries.
+clock_hand: current position for the clock eviction algorithm.
+
+static struct block *swap_block;
+static struct bitmap *swap_slots;
+static struct lock swap_lock;
+static size_t sectors_per_page;
+
+swap_block: block device used as swap space.
+swap_slots: bitmap tracking free and used swap slots.
+swap_lock: protects the swap bitmap and swap device operations.
+sectors_per_page: number of disk sectors needed to store one page.
+
+enum state_page {
+    PAGE_SWAP,
+    MMAP_PAGE,
+    PAGE_ZERO,
+    PAGE_LAZY
+};
+
+PAGE_SWAP: page contents are currently stored in swap.
+MMAP_PAGE: page belongs to a memory mapped file.
+PAGE_ZERO: page should be filled with zeroes when loaded.
+PAGE_LAZY: page should be loaded lazily from an executable file.
+
+struct page_table {
+    void *user_page;
+    bool writable;
+    enum state_page state;
+    struct file *file;
+    off_t file_offset;
+    size_t zero_byte;
+    size_t read_byte;
+    size_t ind_swap;
+    int mapid;
+    bool dirty;
+};
+
+user_page: virtual page address.
+writable: whether the page may be written by user code.
+state: where the page's contents currently come from.
+file: backing file for lazy executable pages or mmap pages.
+file_offset: offset of this page's data in the backing file.
+zero_byte: number of bytes to zero after reading file data.
+read_byte: number of bytes to read from the backing file.
+ind_swap: swap slot index when the page is swapped out.
+mapid: mmap identifier for pages that belong to a mapping.
+dirty: remembers dirty status when a page is evicted.
+
+struct sup_page_table {
+    struct page_table **entries;
+    size_t capacity;
+    size_t count;
+};
+
+entries: dynamically sized array of supplemental page table entries.
+capacity: allocated length of the entries array.
+count: number of active supplemental page table entries.
+
+struct thread member:
+    void *user_esp;
+
+user_esp: saved user stack pointer used for stack growth during system calls.
+
+---- ALGORITHMS ----
+
+>> B2: When a frame is required but none is free, some frame must be
+>> evicted.  Describe your code for choosing a frame to evict.
+
+When palloc_get_page() cannot allocate a user frame, get_frame() calls
+our eviction routine.  The eviction routine implements a global
+second-chance clock algorithm over the frame table.  It starts from
+clock_hand and scans frame table entries circularly.
+
+The algorithm skips empty frames, frames whose owner is gone, frames
+without a user page, and pinned frames.  For an unpinned candidate, it
+checks the accessed bit with pagedir_is_accessed().  If the bit is set,
+the algorithm clears it and gives the page a second chance.  If the bit
+is clear, the frame is selected as the victim.
+
+For the selected victim, we record the dirty bit in the supplemental
+page table entry, clear the victim process's page table entry, write the
+frame contents to a swap slot, mark the supplemental entry as PAGE_SWAP,
+and reuse the physical frame for the faulting process.
+
+>> B3: When a process P obtains a frame that was previously used by a
+>> process Q, how do you adjust the page table (and any other data
+>> structures) to reflect the frame Q no longer has?
+
+The frame table entry stores Q and Q's user virtual page.  During
+eviction we look up Q's supplemental page table entry for that user
+page.  We save the frame contents to swap and store the swap slot in
+that supplemental entry.  We also record whether the page was dirty.
+
+Then we clear Q's hardware page table entry with pagedir_clear_page(),
+so Q no longer has a present mapping to the physical frame.  The frame
+table entry is updated to point to P and P's user page.  If Q accesses
+the page later, it faults, finds PAGE_SWAP in its supplemental page
+table, reads the data back from swap, and frees the swap slot.
+
+>> B4: Explain your heuristic for deciding whether a page fault for an
+>> invalid virtual address should cause the stack to be extended into
+>> the page that faulted.
+
+We grow the stack only for faults that look like real stack accesses.
+The fault address must be a user virtual address below PHYS_BASE and
+above PHYS_BASE - 8 MB.  It must also be close to the current user stack
+pointer: fault_addr + 32 must be at least esp.  The 32 byte margin
+allows common instructions such as PUSHA and stack argument setup.
+
+For page faults from user mode, esp is taken from the interrupt frame.
+For page faults that occur while the kernel is copying user memory
+during a system call, syscall_handler() saves the user esp in struct
+thread, and the page fault handler uses that saved value.  If the
+heuristic succeeds, we add a PAGE_ZERO supplemental page table entry for
+the rounded-down fault address.
+
+---- SYNCHRONIZATION ----
+
+>> B5: Explain the basics of your VM synchronization design.  In
+>> particular, explain how it prevents deadlock.  (Refer to the
+>> textbook for an explanation of the necessary conditions for
+>> deadlock.)
+
+The VM subsystem uses a coarse vm_lock around operations that change
+page mappings, supplemental page table contents, eviction state, and
+mmap state.  The frame table has frame_lock, and the swap bitmap/device
+has swap_lock.  File system operations use the existing file_lock.
+
+The intended lock ordering is simple: VM code may acquire vm_lock, then
+frame_lock, then swap_lock, and may acquire file_lock while servicing a
+page fault or munmap.  mmap() does not hold file_lock while trying to
+acquire vm_lock; it releases file_lock after reopening the file and
+checking its length.  Error paths release locks before returning or
+exiting.
+
+This design reduces deadlock risk by avoiding cycles between file_lock
+and vm_lock and by keeping swap_lock nested only inside frame eviction.
+It sacrifices some parallelism, but the ordering is easy to reason about
+and appropriate for this project.
+
+>> B6: A page fault in process P can cause another process Q's frame
+>> to be evicted.  How do you ensure that Q cannot access or modify
+>> the page during the eviction process?  How do you avoid a race
+>> between P evicting Q's frame and Q faulting the page back in?
+
+Eviction runs while holding vm_lock.  Before writing the victim frame to
+swap, the evictor clears Q's page table entry.  Therefore, if Q runs and
+touches that page, it will fault instead of continuing to use the frame.
+The page fault handler also needs vm_lock, so Q cannot complete a
+fault-in until P has finished updating the supplemental page table and
+swap metadata.
+
+After the swap write completes, Q's supplemental entry records the swap
+slot and PAGE_SWAP state.  Later, Q's page fault handler can safely read
+that slot back into a newly allocated frame.
+
+>> B7: Suppose a page fault in process P causes a page to be read from
+>> the file system or swap.  How do you ensure that a second process Q
+>> cannot interfere by e.g. attempting to evict the frame while it is
+>> still being read in?
+
+Newly allocated or reused frames are marked pinned in the frame table.
+The eviction algorithm skips pinned frames.  The page fault handler
+keeps the frame pinned while it reads the page from the executable file
+or swap, zero-fills the rest of the page, and installs the page table
+mapping.  Only after pagedir_set_page() succeeds does the handler unpin
+the frame.
+
+The page fault path also holds vm_lock, so another process cannot race
+through a conflicting VM operation while the page is only partially
+loaded.
+
+>> B8: Explain how you handle access to paged-out pages that occur
+>> during system calls.  Do you use page faults to bring in pages (as
+>> in user programs), or do you have a mechanism for "locking" frames
+>> into physical memory, or do you use some other design?  How do you
+>> gracefully handle attempted accesses to invalid virtual addresses?
+
+System calls validate user pointers with check_address().  A pointer is
+accepted if it is already mapped, if it has a supplemental page table
+entry, or if it is a valid stack growth address.  Pages that are present
+only in the supplemental page table are brought into memory by the normal
+page fault path when the kernel actually accesses them.
+
+syscall_handler() saves the user esp before decoding arguments, so stack
+growth can still work for faults that occur in kernel mode.  Invalid
+addresses, kernel addresses, and non-growable stack accesses terminate
+the process with exit(-1).
+
+For read() and write(), we use a kernel bounce buffer.  The kernel copies
+user data before acquiring file_lock for write(), and reads into the
+bounce buffer before copying to user memory for read().  This avoids
+holding the file system lock while user memory faults are being resolved.
+
+---- RATIONALE ----
+
+>> B9: A single lock for the whole VM system would make
+>> synchronization easy, but limit parallelism.  On the other hand,
+>> using many locks complicates synchronization and raises the
+>> possibility for deadlock but allows for high parallelism.  Explain
+>> where your design falls along this continuum and why you chose to
+>> design it this way.
+
+Our design is closer to the single-lock side.  vm_lock serializes most
+high-level VM operations, while smaller locks protect the frame table,
+swap bitmap, and file system.  This limits parallelism during heavy page
+faulting, but it greatly simplifies correctness for eviction, swap-in,
+stack growth, and mmap interactions.
+
+We chose this design because the project emphasizes correctness over
+maximum VM concurrency.  The separate frame and swap locks still make the
+ownership of low-level data structures explicit, while vm_lock prevents
+subtle races between eviction, page faults, process exit, and mmap.
+
+       MEMORY MAPPED FILES
+       ===================
+
+---- DATA STRUCTURES ----
+
+>> C1: Copy here the declaration of each new or changed `struct' or
+>> `struct' member, global or static variable, `typedef', or
+>> enumeration.  Identify the purpose of each in 25 words or less.
+
+struct mmap_entry {
+    int mapid;
+    struct file *file;
+    void *addr;
+    size_t length;
+    size_t page_cnt;
+    struct list_elem elem;
+};
+
+mapid: process-local identifier returned by mmap().
+file: reopened file used as the mapping's backing store.
+addr: starting user virtual address of the mapping.
+length: original file length in bytes.
+page_cnt: number of pages covered by the mapping.
+elem: list element for the process mmap list.
+
+struct thread members:
+    struct list mmap_list;
+    int next_mapid;
+
+mmap_list: list of mappings owned by this process.
+next_mapid: next mmap id to allocate for this process.
+
+struct page_table members used by mmap:
+    enum state_page state;
+    struct file *file;
+    off_t file_offset;
+    size_t read_byte;
+    size_t zero_byte;
+    int mapid;
+    bool dirty;
+
+state: identifies MMAP_PAGE or PAGE_SWAP for mapped pages.
+file: file backing this mapped page.
+file_offset: offset in the mapped file.
+read_byte: bytes to read or write back for this page.
+zero_byte: bytes to zero after the end of file data.
+mapid: mapping this page belongs to.
+dirty: remembers modification when the page is evicted.
+
+MMAP_PAGE in enum state_page: page is lazily loaded from a mapped file.
+
+---- ALGORITHMS ----
+
+>> C2: Describe how memory mapped files integrate into your virtual
+>> memory subsystem.  Explain how the page fault and eviction
+>> processes differ between swap pages and other pages.
+
+mmap() first validates the file descriptor and user address.  It rejects
+fd 0 and 1, null addresses, non-page-aligned addresses, zero-length
+files, ranges that wrap around or reach kernel space, and ranges that
+overlap any existing supplemental page table entry or present page.
+
+For a valid mapping, mmap() reopens the file and creates one
+mmap_entry.  It then adds one supplemental page table entry per mapped
+page.  These entries have MMAP_PAGE state, point to the reopened file,
+store the file offset, and record how many bytes should be read from the
+file and how many bytes should be zero-filled.
+
+The page fault handler shares most of the lazy loading path with
+executable pages.  For MMAP_PAGE, it allocates a frame, reads the page's
+file bytes with file_read_at(), zero-fills the remaining bytes, installs
+the page mapping, and unpins the frame.
+
+Eviction writes the current frame contents to swap and records PAGE_SWAP
+in the supplemental page table.  Mapped pages keep their file, file
+offset, mapid, and dirty metadata even if their current contents are in
+swap.  On munmap(), resident dirty mapped pages are written back to the
+original file.  Dirty swapped mapped pages are first read from swap into
+a temporary page and then written back.  Clean mapped pages are simply
+discarded, and any swap slot is freed.
+
+>> C3: Explain how you determine whether a new file mapping overlaps
+>> any existing segment.
+
+The requested address must be page-aligned.  We round the file length up
+to a page count and check every page in the requested range.  For each
+page, mmap() rejects the mapping if the address is not a user virtual
+address, if spt_lookup() finds an existing supplemental page table entry,
+or if pagedir_get_page() finds an already-present mapping.
+
+This catches overlap with executable code/data, stack pages, and previous
+mmap regions.  We also check for address arithmetic wraparound and for
+ranges that reach or exceed PHYS_BASE.
+
+---- RATIONALE ----
+
+>> C4: Mappings created with "mmap" have similar semantics to those of
+>> data demand-paged from executables, except that "mmap" mappings are
+>> written back to their original files, not to swap.  This implies
+>> that much of their implementation can be shared.  Explain why your
+>> implementation either does or does not share much of the code for
+>> the two situations.
+
+The implementation shares the supplemental page table, frame allocator,
+page fault loading path, eviction path, and swap path.  Both executable
+lazy pages and mmap pages store file, offset, read bytes, and zero bytes
+in struct page_table, so the page fault handler can load them in almost
+the same way.
+
+The code differs where mmap has different semantics.  mmap needs a
+process-local mapid table, overlap validation, a reopened backing file,
+and munmap logic.  munmap must write dirty mapped pages back to their
+original files and remove only the pages belonging to the selected
+mapping.  Executable lazy pages do not need mapids and are not written
+back to their executable files.
+
+         SURVEY QUESTIONS
+         ================
+
+Answering these questions is optional, but it will help us improve the
+course in future quarters.  Feel free to tell us anything you
+want--these questions are just to spur your thoughts.  You may also
+choose to respond anonymously in the course evaluations at the end of
+the quarter.
+
+>> In your opinion, was this assignment, or any one of the three problems
+>> in it, too easy or too hard?  Did it take too long or too little time?
+
+>> Did you find that working on a particular part of the assignment gave
+>> you greater insight into some aspect of OS design?
+
+>> Is there some particular fact or hint we should give students in
+>> future quarters to help them solve the problems?  Conversely, did you
+>> find any of our guidance to be misleading?
+
+>> Do you have any suggestions for the TAs to more effectively assist
+>> students, either for future quarters or the remaining projects?
+
+>> Any other comments?

@@ -1,0 +1,8 @@
+*.class
+*.tasty
+target/
+project/target/
+.bsp/
+.DS_Store
+.idea/
+.vscode/

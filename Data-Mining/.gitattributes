@@ -1,0 +1,2 @@
+# Keep the original CP949 dataset byte-for-byte identical on checkout.
+/data/uijeongbu_parking_20260612.csv -text

@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{hyperref}
+
+\graphicspath{{assignment4_report_figures/}}
+
+\title{CSE36301 Machine Learning Assignment 4}
+\author{Student ID: 20242009}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This assignment studies four core topics in machine learning: convolutional neural networks, recurrent neural networks, K-means clustering, and Gaussian mixture models. The main goal is to implement the important algorithmic components directly, run experiments, visualize the learned representations or clustering behavior, and compare the models using quantitative and qualitative evidence.
+
+\section{Convolutional Neural Network}
+
+\subsection{2D Convolution with NumPy}
+
+The 2D convolution operation was implemented using only NumPy. Given an input image $x \in \mathbb{R}^{H \times W}$ and a kernel $K \in \mathbb{R}^{k_H \times k_W}$, the output at location $(i,j)$ is computed as
+\[
+    y_{i,j} = \sum_{u=0}^{k_H-1}\sum_{v=0}^{k_W-1}
+    x_{i+u,j+v}K_{u,v}.
+\]
+Zero padding was applied using \texttt{np.pad}, and the kernel was moved over the image using nested loops. The same function was applied independently to the red, green, and blue channels, after which the three filtered channels were stacked again.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{conv2d_all_kernels.png}
+    \caption{Results of applying Blur, Sharpen, Sobel X, Sobel Y, and Laplacian filters to a Tiny-ImageNet sample.}
+    \label{fig:conv-kernels}
+\end{figure}
+
+The blur kernel smooths local pixel variations and removes high-frequency details. The sharpen kernel increases local contrast and emphasizes edges. The Sobel filters detect directional edges: Sobel X responds more strongly to vertical boundaries, while Sobel Y responds more strongly to horizontal boundaries. The Laplacian filter emphasizes regions where the intensity changes rapidly in any direction, so it highlights edge-like structures but is also sensitive to noise.
+
+\subsection{CNN Training and Feature Maps}
+
+A PyTorch CNN was trained on Tiny-ImageNet using 100,000 training images, 10,000 validation images, and 200 classes. The model used three convolutional blocks with batch normalization, ReLU, max pooling, and a final linear classifier.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+        Result & Epoch & Loss & Accuracy (\%) \\
+        \midrule
+        First train epoch & 1 & 4.3833 & 13.27 \\
+        First validation epoch & 1 & 3.6589 & 20.96 \\
+        Best validation accuracy & 6 & 3.1897 & 31.88 \\
+        Lowest validation loss & 4 & 3.1486 & 30.65 \\
+        Final train epoch & 100 & 0.0543 & 98.32 \\
+        Final validation epoch & 100 & 11.7459 & 26.12 \\
+        \bottomrule
+    \end{tabular}
+    \caption{CNN training and validation summary.}
+    \label{tab:cnn-summary}
+\end{table}
+
+The training accuracy increased continuously and reached 98.32\% by epoch 100. However, the validation accuracy peaked early at 31.88\% around epoch 6 and later decreased to 26.12\%. At the same time, the validation loss increased strongly after the early epochs. This indicates overfitting: the model memorized the training set increasingly well, but its generalization to the validation set did not improve after the early phase of training.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{cnn_feature_first_layer.png}
+        \caption{Feature maps from the first feature-extractor layer.}
+    \end{subfigure}
+    \vspace{0.5em}
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{cnn_feature_last_layer.png}
+        \caption{Feature maps from the last feature-extractor layer.}
+    \end{subfigure}
+    \caption{Feature maps stored during evaluation across training epochs.}
+    \label{fig:cnn-feature-maps}
+\end{figure}
+
+The first layer feature maps preserve more spatial detail and respond to low-level patterns such as edges, colors, and textures. The last layer feature maps are smaller because of max pooling, and they are more abstract and sparse. This is expected because early CNN layers behave like local feature detectors, while deeper layers combine low-level features into higher-level representations that are more relevant for classification.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{cnn_activation_change.png}
+    \caption{Mean absolute activation over epochs for the first and last layers.}
+    \label{fig:cnn-activation-change}
+\end{figure}
+
+The activation statistics show that the representation changes during training. The first layer tends to remain closer to generic visual filtering, while the last layer changes more with the task because it is closer to the classifier and therefore receives more task-specific pressure.
+
+\section{Recurrent Neural Networks}
+
+\subsection{Dataset and Models}
+
+The RNN experiment used the Sunspots dataset with 309 observations. A sliding window of length 12 was used to predict the next sunspot activity value. Three models were compared:
+
+\begin{itemize}
+    \item Elman RNN: feeds the current input and previous hidden state into an RNN cell.
+    \item Jordan RNN: feeds the current input and the previous output back into the recurrent computation.
+    \item LSTM: uses gated memory cells to model temporal dependencies.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{sunspots_series.png}
+    \caption{Sunspot activity time series.}
+    \label{fig:sunspots}
+\end{figure}
+
+\subsection{Results}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lc}
+        \toprule
+        Model & Final test MSE \\
+        \midrule
+        Elman RNN & 7480.43 \\
+        Jordan RNN & 7365.30 \\
+        LSTM & 7633.29 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Final RNN test MSE after 25 epochs with learning rate $10^{-4}$.}
+    \label{tab:rnn-results}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{rnn_loss_curves.png}
+    \caption{Training and test loss curves for Elman RNN, Jordan RNN, and LSTM.}
+    \label{fig:rnn-loss}
+\end{figure}
+
+In this run, the Jordan RNN achieved the lowest final test MSE. The feedback from the previous output may help the model use its recent prediction behavior when modeling the next value. The Elman RNN also performed similarly, but without explicit output feedback. Although LSTMs generally perform better on long-term sequence tasks because their gates reduce vanishing-gradient problems, this specific experiment used a small dataset, a short input window, raw unnormalized values, and limited tuning. Under these conditions, the simpler Jordan RNN obtained the best numerical result.
+
+\section{K-Means Clustering and Gaussian Mixture Model}
+
+\subsection{Dataset}
+
+A synthetic 2D Gaussian mixture dataset with five clusters was generated. Each cluster had 150 samples. The goal was to compare hard assignment in K-means with soft probabilistic assignment in GMM.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{gaussian_mixture_dataset.png}
+    \caption{Generated 2D Gaussian mixture dataset.}
+    \label{fig:gmm-data}
+\end{figure}
+
+\subsection{K-Means}
+
+K-means was implemented from scratch. Cluster centers were initialized by randomly choosing data points. Each iteration consisted of:
+
+\begin{enumerate}
+    \item Assignment step: assign each point to the nearest center using Euclidean distance.
+    \item Update step: replace each center by the mean of the points assigned to it.
+\end{enumerate}
+
+If an empty cluster occurred, its center was replaced with a randomly chosen data point.
+
+\subsection{Gaussian Mixture Model}
+
+The GMM was implemented using the Expectation-Maximization algorithm. In the E-step, responsibilities were computed as
+\[
+    r_{n,k} =
+    \frac{\pi_k \mathcal{N}(x_n \mid \mu_k, \Sigma_k)}
+    {\sum_{j=1}^{K} \pi_j \mathcal{N}(x_n \mid \mu_j, \Sigma_j)}.
+\]
+In the M-step, the parameters were updated using
+\[
+    N_k = \sum_{n=1}^{N} r_{n,k},
+    \quad
+    \pi_k = \frac{N_k}{N},
+\]
+\[
+    \mu_k = \frac{1}{N_k}\sum_{n=1}^{N} r_{n,k}x_n,
+\]
+\[
+    \Sigma_k =
+    \frac{1}{N_k}\sum_{n=1}^{N} r_{n,k}
+    (x_n-\mu_k)(x_n-\mu_k)^T.
+\]
+A small diagonal value was added to each covariance matrix for numerical stability.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{kmeans_gmm_clusters.png}
+    \caption{Ground truth clusters, K-means clustering, and GMM clustering.}
+    \label{fig:clustering-results}
+\end{figure}
+
+\subsection{Comparison}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+        Model & ARI & NMI & Silhouette \\
+        \midrule
+        K-means & 0.5956 & 0.7224 & 0.3784 \\
+        GMM & 0.5272 & 0.7013 & 0.4313 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Clustering comparison for the main random state.}
+    \label{tab:cluster-main}
+\end{table}
+
+For the main random state, K-means achieved higher ARI and NMI, while GMM achieved a higher silhouette score. ARI and NMI compare the predicted labels to the true labels, so they suggest that K-means aligned better with the actual generated cluster identities in this run. The higher silhouette score of GMM suggests that its predicted groups may be more geometrically separated according to the distance-based silhouette criterion.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        Model & Mean ARI & Standard deviation \\
+        \midrule
+        K-means & 0.8368 & 0.0012 \\
+        GMM & 0.7388 & 0.0709 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Random-state sensitivity over random states 0, 1, 2, 3, and 4.}
+    \label{tab:cluster-sensitivity}
+\end{table}
+
+The random-state experiment shows that K-means was more stable on this dataset. This is reasonable because the data were generated from clusters with similar spherical covariance matrices, which matches the assumptions of K-means well. GMM is more flexible because it models each cluster with a covariance matrix and soft assignments, but this flexibility can make it more sensitive to initialization, especially when the EM algorithm converges to a local optimum.
+
+\section{Conclusion}
+
+The experiments show how different learning algorithms extract structure from data. Hand-written convolution demonstrates how classical filters detect low-level visual patterns. The CNN learns increasingly abstract feature maps, but the training logs show strong overfitting after the first few epochs. For the Sunspots sequence task, the Jordan RNN achieved the lowest final MSE in this particular run, although LSTMs are generally expected to be stronger when the task requires longer memory and more tuning. For clustering, K-means performed more stably on the spherical synthetic Gaussian dataset, while GMM provided soft probabilistic assignments but was more sensitive to initialization.
+
+\end{document}
